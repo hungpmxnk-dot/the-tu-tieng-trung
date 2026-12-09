@@ -1,0 +1,607 @@
+Hán tự,Pinyin,Nghĩa,Cấp độ,Ví dụ,Chủ đề
+谢谢,xiè xie,cảm ơn,HSK 1,谢谢你！,Chào hỏi & giao tiếp
+不客气,bú kè qi,không có gì,HSK 1,不客气，再见！,Chào hỏi & giao tiếp
+对不起,duì bu qǐ,xin lỗi,HSK 1,对不起，我来晚了。,Chào hỏi & giao tiếp
+没关系,méi guān xi,không sao,HSK 1,没关系，我等你。,Chào hỏi & giao tiếp
+再见,zài jiàn,tạm biệt,HSK 1,老师，再见！,Chào hỏi & giao tiếp
+喂,wèi,alô,HSK 1,喂，你在哪儿？,Chào hỏi & giao tiếp
+请,qǐng,mời; xin vui lòng,HSK 1,请坐。,Chào hỏi & giao tiếp
+叫,jiào,gọi; tên là,HSK 1,我叫小明。,Chào hỏi & giao tiếp
+名字,míng zi,tên,HSK 1,你叫什么名字？,Chào hỏi & giao tiếp
+认识,rèn shi,quen biết,HSK 1,认识你很高兴。,Chào hỏi & giao tiếp
+说,shuō,nói,HSK 1,他说汉语。,Chào hỏi & giao tiếp
+打电话,dǎ diàn huà,gọi điện thoại,HSK 1,我给妈妈打电话。,Chào hỏi & giao tiếp
+人,rén,người,HSK 1,他是中国人。,Con người & gia đình
+爸爸,bà ba,bố,HSK 1,我爸爸是医生。,Con người & gia đình
+妈妈,mā ma,mẹ,HSK 1,妈妈在家。,Con người & gia đình
+儿子,ér zi,con trai,HSK 1,他有一个儿子。,Con người & gia đình
+女儿,nǚ ér,con gái,HSK 1,她女儿很漂亮。,Con người & gia đình
+朋友,péng you,bạn bè,HSK 1,他是我的好朋友。,Con người & gia đình
+同学,tóng xué,bạn học,HSK 1,我们是同学。,Con người & gia đình
+先生,xiān sheng,ông; ngài,HSK 1,王先生，您好！,Con người & gia đình
+小姐,xiǎo jiě,cô (gọi phụ nữ trẻ),HSK 1,李小姐在吗？,Con người & gia đình
+家,jiā,nhà; gia đình,HSK 1,我家有四个人。,Con người & gia đình
+岁,suì,tuổi,HSK 1,你几岁了？,Con người & gia đình
+一,yī,một,HSK 1,我有一个弟弟。,Số đếm & lượng từ
+二,èr,hai,HSK 1,二月很冷。,Số đếm & lượng từ
+三,sān,ba,HSK 1,三个苹果。,Số đếm & lượng từ
+四,sì,bốn,HSK 1,我家有四口人。,Số đếm & lượng từ
+五,wǔ,năm (số 5),HSK 1,五块钱。,Số đếm & lượng từ
+六,liù,sáu,HSK 1,六点起床。,Số đếm & lượng từ
+七,qī,bảy,HSK 1,一个星期有七天。,Số đếm & lượng từ
+八,bā,tám,HSK 1,我八岁了。,Số đếm & lượng từ
+九,jiǔ,chín,HSK 1,九月开学。,Số đếm & lượng từ
+十,shí,mười,HSK 1,十个学生。,Số đếm & lượng từ
+几,jǐ,mấy,HSK 1,现在几点？,Số đếm & lượng từ
+多少,duō shao,bao nhiêu,HSK 1,这个多少钱？,Số đếm & lượng từ
+个,gè,"cái, chiếc (lượng từ chung)",HSK 1,一个人。,Số đếm & lượng từ
+本,běn,quyển (lượng từ),HSK 1,三本书。,Số đếm & lượng từ
+些,xiē,"một vài, những",HSK 1,我买了一些水果。,Số đếm & lượng từ
+多,duō,nhiều,HSK 1,这里人很多。,Số đếm & lượng từ
+少,shǎo,ít,HSK 1,今天人很少。,Số đếm & lượng từ
+今天,jīn tiān,hôm nay,HSK 1,今天很冷。,Thời gian
+明天,míng tiān,ngày mai,HSK 1,我们明天见。,Thời gian
+昨天,zuó tiān,hôm qua,HSK 1,昨天我很忙。,Thời gian
+现在,xiàn zài,bây giờ,HSK 1,现在八点。,Thời gian
+时候,shí hou,"lúc, khi",HSK 1,你什么时候来？,Thời gian
+年,nián,năm,HSK 1,今年是二零二六年。,Thời gian
+月,yuè,tháng,HSK 1,我五月去北京。,Thời gian
+号,hào,ngày (trong tháng); số,HSK 1,今天几号？,Thời gian
+星期,xīng qī,tuần; thứ,HSK 1,今天星期一。,Thời gian
+点,diǎn,giờ,HSK 1,我七点上课。,Thời gian
+分钟,fēn zhōng,phút,HSK 1,等我五分钟。,Thời gian
+上午,shàng wǔ,buổi sáng,HSK 1,上午我在学校。,Thời gian
+中午,zhōng wǔ,buổi trưa,HSK 1,中午我们吃米饭。,Thời gian
+下午,xià wǔ,buổi chiều,HSK 1,下午三点见。,Thời gian
+吃,chī,ăn,HSK 1,你想吃什么？,Ăn uống
+喝,hē,uống,HSK 1,我喝茶。,Ăn uống
+米饭,mǐ fàn,cơm,HSK 1,我想吃米饭。,Ăn uống
+菜,cài,món ăn; rau,HSK 1,中国菜很好吃。,Ăn uống
+茶,chá,trà,HSK 1,你喝茶吗？,Ăn uống
+水,shuǐ,nước,HSK 1,请喝水。,Ăn uống
+水果,shuǐ guǒ,hoa quả,HSK 1,我喜欢吃水果。,Ăn uống
+苹果,píng guǒ,quả táo,HSK 1,这个苹果很大。,Ăn uống
+杯子,bēi zi,cái cốc,HSK 1,这是我的杯子。,Ăn uống
+饭店,fàn diàn,nhà hàng; khách sạn,HSK 1,我们去饭店吃饭。,Ăn uống
+买,mǎi,mua,HSK 1,我想买衣服。,Mua sắm & tiền bạc
+钱,qián,tiền,HSK 1,我没有钱。,Mua sắm & tiền bạc
+块,kuài,đồng (đơn vị tiền),HSK 1,十块钱。,Mua sắm & tiền bạc
+商店,shāng diàn,cửa hàng,HSK 1,商店在前面。,Mua sắm & tiền bạc
+东西,dōng xi,đồ vật,HSK 1,你买什么东西？,Mua sắm & tiền bạc
+衣服,yī fu,quần áo,HSK 1,这件衣服很漂亮。,Mua sắm & tiền bạc
+桌子,zhuō zi,cái bàn,HSK 1,书在桌子上。,Nhà cửa & đồ dùng
+椅子,yǐ zi,cái ghế,HSK 1,请坐椅子。,Nhà cửa & đồ dùng
+电脑,diàn nǎo,máy tính,HSK 1,我用电脑工作。,Nhà cửa & đồ dùng
+电视,diàn shì,tivi,HSK 1,爸爸在看电视。,Nhà cửa & đồ dùng
+住,zhù,"ở, sống",HSK 1,你住在哪儿？,Nhà cửa & đồ dùng
+猫,māo,mèo,HSK 1,我家有一只猫。,Nhà cửa & đồ dùng
+狗,gǒu,chó,HSK 1,这只狗很大。,Nhà cửa & đồ dùng
+学校,xué xiào,trường học,HSK 1,学校很大。,Trường học & học tập
+老师,lǎo shī,giáo viên,HSK 1,他是我的老师。,Trường học & học tập
+学生,xué sheng,học sinh,HSK 1,我是学生。,Trường học & học tập
+学习,xué xí,học tập,HSK 1,我学习汉语。,Trường học & học tập
+汉语,hàn yǔ,tiếng Hán,HSK 1,汉语不难。,Trường học & học tập
+字,zì,chữ,HSK 1,这个字怎么读？,Trường học & học tập
+书,shū,sách,HSK 1,这是我的书。,Trường học & học tập
+读,dú,đọc,HSK 1,请读一下。,Trường học & học tập
+写,xiě,viết,HSK 1,我会写汉字。,Trường học & học tập
+工作,gōng zuò,công việc; làm việc,HSK 1,我在北京工作。,Công việc
+医生,yī shēng,bác sĩ,HSK 1,她是医生。,Công việc
+医院,yī yuàn,bệnh viện,HSK 1,他在医院工作。,Công việc
+做,zuò,làm,HSK 1,你在做什么？,Công việc
+去,qù,đi,HSK 1,我去学校。,Đi lại & địa điểm
+来,lái,đến,HSK 1,你来我家吧。,Đi lại & địa điểm
+回,huí,về,HSK 1,我回家了。,Đi lại & địa điểm
+坐,zuò,ngồi; đi (xe),HSK 1,我坐飞机去北京。,Đi lại & địa điểm
+开,kāi,lái (xe); mở,HSK 1,他会开车。,Đi lại & địa điểm
+飞机,fēi jī,máy bay,HSK 1,飞机很快。,Đi lại & địa điểm
+出租车,chū zū chē,taxi,HSK 1,我们坐出租车吧。,Đi lại & địa điểm
+火车站,huǒ chē zhàn,ga tàu hỏa,HSK 1,火车站在哪儿？,Đi lại & địa điểm
+北京,běi jīng,Bắc Kinh,HSK 1,我住在北京。,Đi lại & địa điểm
+中国,zhōng guó,Trung Quốc,HSK 1,我想去中国。,Đi lại & địa điểm
+哪儿,nǎr,ở đâu,HSK 1,你去哪儿？,Đi lại & địa điểm
+上,shàng,trên,HSK 1,书在桌子上。,Đi lại & địa điểm
+下,xià,dưới,HSK 1,猫在椅子下。,Đi lại & địa điểm
+里,lǐ,bên trong,HSK 1,他在房子里。,Đi lại & địa điểm
+前面,qián miàn,phía trước,HSK 1,商店在前面。,Đi lại & địa điểm
+后面,hòu miàn,phía sau,HSK 1,学校后面有一个医院。,Đi lại & địa điểm
+天气,tiān qì,thời tiết,HSK 1,今天天气很好。,Thời tiết & thiên nhiên
+冷,lěng,lạnh,HSK 1,今天很冷。,Thời tiết & thiên nhiên
+热,rè,nóng,HSK 1,夏天很热。,Thời tiết & thiên nhiên
+下雨,xià yǔ,mưa,HSK 1,明天会下雨。,Thời tiết & thiên nhiên
+睡觉,shuì jiào,ngủ,HSK 1,我十一点睡觉。,Hoạt động hằng ngày
+看,kàn,"xem, nhìn",HSK 1,我看书。,Hoạt động hằng ngày
+看见,kàn jiàn,nhìn thấy,HSK 1,你看见我的猫了吗？,Hoạt động hằng ngày
+听,tīng,nghe,HSK 1,我喜欢听音乐。,Hoạt động hằng ngày
+电影,diàn yǐng,phim,HSK 1,我们去看电影吧。,Sở thích & giải trí
+喜欢,xǐ huan,thích,HSK 1,我喜欢看书。,Sở thích & giải trí
+爱,ài,yêu,HSK 1,我爱我的家。,Tính chất & cảm xúc
+想,xiǎng,muốn; nhớ; nghĩ,HSK 1,我想喝水。,Tính chất & cảm xúc
+高兴,gāo xìng,vui vẻ,HSK 1,我今天很高兴。,Tính chất & cảm xúc
+好,hǎo,"tốt, hay",HSK 1,这本书很好。,Tính chất & cảm xúc
+大,dà,"to, lớn",HSK 1,这个房间很大。,Tính chất & cảm xúc
+小,xiǎo,nhỏ,HSK 1,我的猫很小。,Tính chất & cảm xúc
+漂亮,piào liang,đẹp,HSK 1,她很漂亮。,Tính chất & cảm xúc
+太,tài,quá,HSK 1,太好了！,Tính chất & cảm xúc
+很,hěn,rất,HSK 1,我很好。,Tính chất & cảm xúc
+我,wǒ,tôi,HSK 1,我是学生。,Từ ngữ pháp
+你,nǐ,bạn,HSK 1,你好吗？,Từ ngữ pháp
+他,tā,anh ấy,HSK 1,他是老师。,Từ ngữ pháp
+她,tā,cô ấy,HSK 1,她是我妈妈。,Từ ngữ pháp
+我们,wǒ men,chúng tôi,HSK 1,我们是朋友。,Từ ngữ pháp
+这,zhè,này,HSK 1,这是什么？,Từ ngữ pháp
+那,nà,"đó, kia",HSK 1,那是我的书。,Từ ngữ pháp
+哪,nǎ,nào,HSK 1,你是哪国人？,Từ ngữ pháp
+谁,shéi,ai,HSK 1,他是谁？,Từ ngữ pháp
+什么,shén me,cái gì,HSK 1,你说什么？,Từ ngữ pháp
+怎么,zěn me,thế nào; sao,HSK 1,这个字怎么写？,Từ ngữ pháp
+怎么样,zěn me yàng,thế nào (hỏi ý kiến),HSK 1,你觉得怎么样？,Từ ngữ pháp
+是,shì,là,HSK 1,我是越南人。,Từ ngữ pháp
+有,yǒu,có,HSK 1,我有一个姐姐。,Từ ngữ pháp
+没有,méi yǒu,không có,HSK 1,我没有钱。,Từ ngữ pháp
+在,zài,ở; đang,HSK 1,我在家。,Từ ngữ pháp
+会,huì,biết (làm); sẽ,HSK 1,我会说汉语。,Từ ngữ pháp
+能,néng,có thể,HSK 1,你能来吗？,Từ ngữ pháp
+不,bù,không,HSK 1,我不喝茶。,Từ ngữ pháp
+都,dōu,đều,HSK 1,我们都是学生。,Từ ngữ pháp
+和,hé,và,HSK 1,我和你。,Từ ngữ pháp
+的,de,của (trợ từ),HSK 1,这是我的书。,Từ ngữ pháp
+了,le,rồi (trợ từ),HSK 1,我吃饭了。,Từ ngữ pháp
+吗,ma,không? (trợ từ hỏi),HSK 1,你好吗？,Từ ngữ pháp
+呢,ne,thì sao? (trợ từ),HSK 1,我很好，你呢？,Từ ngữ pháp
+您,nín,"ông, bà, ngài (kính trọng)",HSK 2,您贵姓？,Chào hỏi & giao tiếp
+介绍,jiè shào,giới thiệu,HSK 2,我来介绍一下。,Chào hỏi & giao tiếp
+姓,xìng,họ; mang họ,HSK 2,我姓王。,Chào hỏi & giao tiếp
+告诉,gào su,nói cho biết,HSK 2,请告诉我你的名字。,Chào hỏi & giao tiếp
+问,wèn,hỏi,HSK 2,我可以问你一个问题吗？,Chào hỏi & giao tiếp
+说话,shuō huà,nói chuyện,HSK 2,上课的时候别说话。,Chào hỏi & giao tiếp
+帮助,bāng zhù,giúp đỡ,HSK 2,谢谢你的帮助。,Chào hỏi & giao tiếp
+送,sòng,tặng; tiễn; đưa,HSK 2,我送你一本书。,Chào hỏi & giao tiếp
+哥哥,gē ge,anh trai,HSK 2,我哥哥很高。,Con người & gia đình
+姐姐,jiě jie,chị gái,HSK 2,姐姐在公司工作。,Con người & gia đình
+弟弟,dì di,em trai,HSK 2,我弟弟六岁。,Con người & gia đình
+妹妹,mèi mei,em gái,HSK 2,妹妹喜欢唱歌。,Con người & gia đình
+丈夫,zhàng fu,chồng,HSK 2,她丈夫是老师。,Con người & gia đình
+妻子,qī zi,vợ,HSK 2,他妻子很漂亮。,Con người & gia đình
+孩子,hái zi,"đứa trẻ, con",HSK 2,这个孩子很可爱。,Con người & gia đình
+男,nán,nam,HSK 2,他是我的男朋友。,Con người & gia đình
+女,nǚ,nữ,HSK 2,她是女老师。,Con người & gia đình
+大家,dà jiā,mọi người,HSK 2,大家好！,Con người & gia đình
+生日,shēng rì,sinh nhật,HSK 2,祝你生日快乐！,Con người & gia đình
+零,líng,số không,HSK 2,二零二六年。,Số đếm & lượng từ
+两,liǎng,hai (dùng trước lượng từ),HSK 2,我有两个姐姐。,Số đếm & lượng từ
+百,bǎi,trăm,HSK 2,一百块钱。,Số đếm & lượng từ
+千,qiān,nghìn,HSK 2,这个手机三千块。,Số đếm & lượng từ
+第一,dì yī,thứ nhất,HSK 2,他是第一名。,Số đếm & lượng từ
+次,cì,lần,HSK 2,我去过两次中国。,Số đếm & lượng từ
+件,jiàn,"chiếc, việc (lượng từ)",HSK 2,一件衣服。,Số đếm & lượng từ
+每,měi,mỗi,HSK 2,我每天跑步。,Số đếm & lượng từ
+早上,zǎo shang,buổi sáng sớm,HSK 2,早上好！,Thời gian
+晚上,wǎn shang,buổi tối,HSK 2,晚上我看电视。,Thời gian
+时间,shí jiān,thời gian,HSK 2,你有时间吗？,Thời gian
+小时,xiǎo shí,tiếng (giờ đồng hồ),HSK 2,我等了一个小时。,Thời gian
+去年,qù nián,năm ngoái,HSK 2,去年我去了北京。,Thời gian
+日,rì,ngày,HSK 2,五月一日。,Thời gian
+已经,yǐ jīng,đã,HSK 2,我已经吃饭了。,Thời gian
+开始,kāi shǐ,bắt đầu,HSK 2,我们开始上课吧。,Thời gian
+完,wán,"xong, hết",HSK 2,我看完这本书了。,Thời gian
+正在,zhèng zài,đang,HSK 2,他正在吃饭。,Thời gian
+鸡蛋,jī dàn,trứng gà,HSK 2,我早上吃鸡蛋。,Ăn uống
+牛奶,niú nǎi,sữa bò,HSK 2,孩子每天喝牛奶。,Ăn uống
+咖啡,kā fēi,cà phê,HSK 2,你喝咖啡吗？,Ăn uống
+面条,miàn tiáo,mì sợi,HSK 2,我喜欢吃面条。,Ăn uống
+羊肉,yáng ròu,thịt cừu,HSK 2,羊肉很好吃。,Ăn uống
+鱼,yú,cá,HSK 2,我不吃鱼。,Ăn uống
+西瓜,xī guā,dưa hấu,HSK 2,夏天吃西瓜。,Ăn uống
+好吃,hǎo chī,ngon,HSK 2,这个菜很好吃。,Ăn uống
+服务员,fú wù yuán,nhân viên phục vụ,HSK 2,服务员，买单！,Ăn uống
+卖,mài,bán,HSK 2,这里卖水果。,Mua sắm & tiền bạc
+贵,guì,đắt,HSK 2,这件衣服太贵了。,Mua sắm & tiền bạc
+便宜,pián yi,rẻ,HSK 2,这个很便宜。,Mua sắm & tiền bạc
+穿,chuān,"mặc, đi (giày)",HSK 2,今天穿什么？,Mua sắm & tiền bạc
+颜色,yán sè,màu sắc,HSK 2,你喜欢什么颜色？,Mua sắm & tiền bạc
+红,hóng,đỏ,HSK 2,我喜欢红色。,Mua sắm & tiền bạc
+白,bái,trắng,HSK 2,她穿白衣服。,Mua sắm & tiền bạc
+黑,hēi,đen,HSK 2,天黑了。,Mua sắm & tiền bạc
+手表,shǒu biǎo,đồng hồ đeo tay,HSK 2,这块手表很贵。,Mua sắm & tiền bạc
+手机,shǒu jī,điện thoại di động,HSK 2,我的手机在哪儿？,Nhà cửa & đồ dùng
+房间,fáng jiān,căn phòng,HSK 2,我的房间很小。,Nhà cửa & đồ dùng
+门,mén,cửa,HSK 2,请开门。,Nhà cửa & đồ dùng
+报纸,bào zhǐ,báo (giấy),HSK 2,爷爷在看报纸。,Nhà cửa & đồ dùng
+铅笔,qiān bǐ,bút chì,HSK 2,我有两支铅笔。,Nhà cửa & đồ dùng
+它,tā,"nó (con vật, đồ vật)",HSK 2,我有一只狗，它很可爱。,Nhà cửa & đồ dùng
+教室,jiào shì,phòng học,HSK 2,学生都在教室里。,Trường học & học tập
+课,kè,bài học; tiết học,HSK 2,今天有三节课。,Trường học & học tập
+考试,kǎo shì,"thi, kiểm tra",HSK 2,明天有考试。,Trường học & học tập
+题,tí,"câu hỏi, đề bài",HSK 2,这道题很难。,Trường học & học tập
+问题,wèn tí,câu hỏi; vấn đề,HSK 2,你有问题吗？,Trường học & học tập
+懂,dǒng,hiểu,HSK 2,你懂了吗？,Trường học & học tập
+意思,yì si,ý nghĩa,HSK 2,这个字是什么意思？,Trường học & học tập
+错,cuò,sai,HSK 2,对不起，我错了。,Trường học & học tập
+对,duì,đúng; đối với,HSK 2,你说得对。,Trường học & học tập
+公司,gōng sī,công ty,HSK 2,我在一家公司工作。,Công việc
+上班,shàng bān,đi làm,HSK 2,我每天八点上班。,Công việc
+忙,máng,bận,HSK 2,最近我很忙。,Công việc
+累,lèi,mệt,HSK 2,今天我太累了。,Công việc
+事情,shì qing,"sự việc, việc",HSK 2,我有一件事情。,Công việc
+准备,zhǔn bèi,chuẩn bị,HSK 2,我在准备考试。,Công việc
+机场,jī chǎng,sân bay,HSK 2,我去机场接朋友。,Đi lại & địa điểm
+公共汽车,gōng gòng qì chē,xe buýt,HSK 2,我坐公共汽车上班。,Đi lại & địa điểm
+宾馆,bīn guǎn,khách sạn,HSK 2,宾馆在哪儿？,Đi lại & địa điểm
+票,piào,vé,HSK 2,我买了两张票。,Đi lại & địa điểm
+路,lù,đường,HSK 2,这条路很长。,Đi lại & địa điểm
+走,zǒu,đi bộ; rời đi,HSK 2,我们走吧。,Đi lại & địa điểm
+到,dào,đến,HSK 2,我到家了。,Đi lại & địa điểm
+进,jìn,vào,HSK 2,请进！,Đi lại & địa điểm
+出,chū,ra,HSK 2,他出去了。,Đi lại & địa điểm
+离,lí,cách (khoảng cách),HSK 2,学校离我家很近。,Đi lại & địa điểm
+近,jìn,gần,HSK 2,商店很近。,Đi lại & địa điểm
+远,yuǎn,xa,HSK 2,机场很远。,Đi lại & địa điểm
+旁边,páng biān,bên cạnh,HSK 2,银行在商店旁边。,Đi lại & địa điểm
+左边,zuǒ bian,bên trái,HSK 2,他坐在我左边。,Đi lại & địa điểm
+右边,yòu bian,bên phải,HSK 2,右边是医院。,Đi lại & địa điểm
+外,wài,bên ngoài,HSK 2,外面下雨了。,Đi lại & địa điểm
+往,wǎng,"hướng về, về phía",HSK 2,往前走。,Đi lại & địa điểm
+旅游,lǚ yóu,du lịch,HSK 2,我想去中国旅游。,Đi lại & địa điểm
+晴,qíng,"nắng, quang đãng",HSK 2,明天是晴天。,Thời tiết & thiên nhiên
+阴,yīn,"âm u, nhiều mây",HSK 2,今天是阴天。,Thời tiết & thiên nhiên
+雪,xuě,tuyết,HSK 2,北京下雪了。,Thời tiết & thiên nhiên
+身体,shēn tǐ,cơ thể; sức khỏe,HSK 2,你身体好吗？,Cơ thể & sức khỏe
+眼睛,yǎn jing,mắt,HSK 2,她的眼睛很大。,Cơ thể & sức khỏe
+生病,shēng bìng,"ốm, bệnh",HSK 2,他生病了。,Cơ thể & sức khỏe
+药,yào,thuốc,HSK 2,你吃药了吗？,Cơ thể & sức khỏe
+休息,xiū xi,nghỉ ngơi,HSK 2,你好好休息吧。,Cơ thể & sức khỏe
+运动,yùn dòng,"vận động, thể thao",HSK 2,我喜欢运动。,Sở thích & giải trí
+跑步,pǎo bù,chạy bộ,HSK 2,我每天早上跑步。,Sở thích & giải trí
+游泳,yóu yǒng,bơi,HSK 2,你会游泳吗？,Sở thích & giải trí
+打篮球,dǎ lán qiú,chơi bóng rổ,HSK 2,他喜欢打篮球。,Sở thích & giải trí
+踢足球,tī zú qiú,đá bóng,HSK 2,我们去踢足球吧。,Sở thích & giải trí
+唱歌,chàng gē,hát,HSK 2,她唱歌很好听。,Sở thích & giải trí
+跳舞,tiào wǔ,nhảy múa,HSK 2,她在跳舞。,Sở thích & giải trí
+玩,wán,chơi,HSK 2,孩子在外面玩。,Sở thích & giải trí
+起床,qǐ chuáng,thức dậy,HSK 2,我六点起床。,Hoạt động hằng ngày
+洗,xǐ,rửa; giặt,HSK 2,吃饭前要洗手。,Hoạt động hằng ngày
+等,děng,đợi,HSK 2,请等一下。,Hoạt động hằng ngày
+找,zhǎo,tìm,HSK 2,我在找我的手机。,Hoạt động hằng ngày
+给,gěi,"cho, đưa",HSK 2,请给我一杯水。,Hoạt động hằng ngày
+笑,xiào,cười,HSK 2,她笑了。,Hoạt động hằng ngày
+知道,zhī dào,biết,HSK 2,我不知道。,Hoạt động hằng ngày
+觉得,jué de,cảm thấy,HSK 2,我觉得汉语不难。,Tính chất & cảm xúc
+希望,xī wàng,hy vọng,HSK 2,希望你喜欢。,Tính chất & cảm xúc
+快乐,kuài lè,"vui vẻ, hạnh phúc",HSK 2,新年快乐！,Tính chất & cảm xúc
+高,gāo,cao,HSK 2,他很高。,Tính chất & cảm xúc
+长,cháng,dài,HSK 2,她的头发很长。,Tính chất & cảm xúc
+新,xīn,mới,HSK 2,这是我的新手机。,Tính chất & cảm xúc
+快,kuài,nhanh,HSK 2,他跑得很快。,Tính chất & cảm xúc
+慢,màn,chậm,HSK 2,请说慢一点。,Tính chất & cảm xúc
+非常,fēi cháng,"vô cùng, rất",HSK 2,我非常喜欢中国菜。,Tính chất & cảm xúc
+真,zhēn,"thật, thật là",HSK 2,你真漂亮！,Tính chất & cảm xúc
+最,zuì,nhất,HSK 2,我最喜欢苹果。,Tính chất & cảm xúc
+吧,ba,"nhé, đi (trợ từ)",HSK 2,我们走吧。,Từ ngữ pháp
+得,de,(trợ từ bổ ngữ mức độ),HSK 2,他说得很好。,Từ ngữ pháp
+着,zhe,đang (trợ từ tiếp diễn),HSK 2,门开着。,Từ ngữ pháp
+过,guo,đã từng (trợ từ),HSK 2,我去过北京。,Từ ngữ pháp
+比,bǐ,"so với, hơn",HSK 2,他比我高。,Từ ngữ pháp
+从,cóng,từ,HSK 2,我从越南来。,Từ ngữ pháp
+别,bié,đừng,HSK 2,别说话！,Từ ngữ pháp
+让,ràng,"để, bảo, cho phép",HSK 2,妈妈让我去买菜。,Từ ngữ pháp
+还,hái,"còn, vẫn",HSK 2,你还要什么？,Từ ngữ pháp
+也,yě,cũng,HSK 2,我也是学生。,Từ ngữ pháp
+就,jiù,"thì, liền, ngay",HSK 2,我马上就来。,Từ ngữ pháp
+再,zài,"lại, nữa",HSK 2,请再说一次。,Từ ngữ pháp
+要,yào,muốn; cần; sắp,HSK 2,我要一杯咖啡。,Từ ngữ pháp
+可以,kě yǐ,"có thể, được phép",HSK 2,我可以进来吗？,Từ ngữ pháp
+可能,kě néng,"có lẽ, có khả năng",HSK 2,明天可能下雨。,Từ ngữ pháp
+一起,yì qǐ,cùng nhau,HSK 2,我们一起去吧。,Từ ngữ pháp
+一下,yí xià,"một chút, thử",HSK 2,请等一下。,Từ ngữ pháp
+为什么,wèi shén me,tại sao,HSK 2,你为什么不来？,Từ ngữ pháp
+因为,yīn wèi,bởi vì,HSK 2,因为下雨，所以我没去。,Từ ngữ pháp
+所以,suǒ yǐ,cho nên,HSK 2,我生病了，所以没去上班。,Từ ngữ pháp
+虽然,suī rán,tuy rằng,HSK 2,虽然很累，但是我很高兴。,Từ ngữ pháp
+但是,dàn shì,nhưng,HSK 2,我想去，但是没有时间。,Từ ngữ pháp
+欢迎,huān yíng,"hoan nghênh, chào mừng",HSK 3,欢迎你来我家！,Chào hỏi & giao tiếp
+见面,jiàn miàn,gặp mặt,HSK 3,我们明天见面吧。,Chào hỏi & giao tiếp
+回答,huí dá,trả lời,HSK 3,请回答我的问题。,Chào hỏi & giao tiếp
+讲,jiǎng,giảng; kể,HSK 3,老师在讲故事。,Chào hỏi & giao tiếp
+帮忙,bāng máng,giúp đỡ,HSK 3,你能帮我一个忙吗？,Chào hỏi & giao tiếp
+同意,tóng yì,đồng ý,HSK 3,我同意你的看法。,Chào hỏi & giao tiếp
+祝,zhù,chúc,HSK 3,祝你身体健康！,Chào hỏi & giao tiếp
+声音,shēng yīn,"âm thanh, giọng nói",HSK 3,请小声音一点。,Chào hỏi & giao tiếp
+发,fā,gửi; phát,HSK 3,我给你发了一个电子邮件。,Chào hỏi & giao tiếp
+电子邮件,diàn zǐ yóu jiàn,"thư điện tử, email",HSK 3,请给我发电子邮件。,Chào hỏi & giao tiếp
+信,xìn,thư; tin,HSK 3,我给妈妈写了一封信。,Chào hỏi & giao tiếp
+上网,shàng wǎng,lên mạng,HSK 3,我每天上网。,Chào hỏi & giao tiếp
+阿姨,ā yí,"cô, dì",HSK 3,阿姨，您好！,Con người & gia đình
+叔叔,shū shu,chú,HSK 3,叔叔是司机。,Con người & gia đình
+爷爷,yé ye,ông nội,HSK 3,爷爷每天看报纸。,Con người & gia đình
+奶奶,nǎi nai,bà nội,HSK 3,奶奶做的菜很好吃。,Con người & gia đình
+邻居,lín jū,hàng xóm,HSK 3,我的邻居很热情。,Con người & gia đình
+客人,kè rén,khách,HSK 3,今天家里来了客人。,Con người & gia đình
+别人,bié rén,người khác,HSK 3,不要拿别人的东西。,Con người & gia đình
+自己,zì jǐ,"tự mình, bản thân",HSK 3,我自己做饭。,Con người & gia đình
+个子,gè zi,"vóc người, chiều cao",HSK 3,他个子很高。,Con người & gia đình
+结婚,jié hŭn,kết hôn,HSK 3,他们去年结婚了。,Con người & gia đình
+照顾,zhào gù,chăm sóc,HSK 3,她在家照顾孩子。,Con người & gia đình
+关心,guān xīn,quan tâm,HSK 3,谢谢你的关心。,Con người & gia đình
+关系,guān xi,quan hệ,HSK 3,我们的关系很好。,Con người & gia đình
+年轻,nián qīng,trẻ,HSK 3,她看起来很年轻。,Con người & gia đình
+万,wàn,vạn (10.000),HSK 3,一万块钱。,Số đếm & lượng từ
+半,bàn,"một nửa, rưỡi",HSK 3,现在七点半。,Số đếm & lượng từ
+双,shuāng,đôi,HSK 3,我买了一双皮鞋。,Số đếm & lượng từ
+条,tiáo,(lượng từ vật dài),HSK 3,一条裤子。,Số đếm & lượng từ
+张,zhāng,"tờ, cái (lượng từ vật phẳng)",HSK 3,一张票。,Số đếm & lượng từ
+辆,liàng,chiếc (lượng từ xe),HSK 3,一辆自行车。,Số đếm & lượng từ
+位,wèi,"vị (lượng từ người, lịch sự)",HSK 3,这位是王老师。,Số đếm & lượng từ
+只,zhī,con (lượng từ động vật),HSK 3,一只猫。,Số đếm & lượng từ
+种,zhǒng,"loại, kiểu",HSK 3,这种水果很甜。,Số đếm & lượng từ
+段,duàn,đoạn,HSK 3,请读这段话。,Số đếm & lượng từ
+层,céng,tầng,HSK 3,我住在三层。,Số đếm & lượng từ
+公斤,gōng jīn,"cân, kilôgam",HSK 3,我重五十公斤。,Số đếm & lượng từ
+米,mǐ,mét; gạo,HSK 3,他一米八。,Số đếm & lượng từ
+一共,yí gòng,tổng cộng,HSK 3,一共多少钱？,Số đếm & lượng từ
+周末,zhōu mò,cuối tuần,HSK 3,周末你做什么？,Thời gian
+刚才,gāng cái,vừa nãy,HSK 3,刚才有人找你。,Thời gian
+以前,yǐ qián,trước đây,HSK 3,我以前住在北京。,Thời gian
+以后,yǐ hòu,sau này,HSK 3,以后我想当医生。,Thời gian
+最近,zuì jìn,gần đây,HSK 3,你最近怎么样？,Thời gian
+过去,guò qù,quá khứ; đi qua,HSK 3,过去的事情别想了。,Thời gian
+后来,hòu lái,"sau đó, về sau",HSK 3,后来他去了中国。,Thời gian
+然后,rán hòu,"sau đó, rồi",HSK 3,先洗手，然后吃饭。,Thời gian
+马上,mǎ shàng,ngay lập tức,HSK 3,我马上就来。,Thời gian
+一会儿,yí huìr,một lát,HSK 3,请等一会儿。,Thời gian
+终于,zhōng yú,cuối cùng (cũng),HSK 3,我终于明白了。,Thời gian
+最后,zuì hòu,cuối cùng,HSK 3,最后一个问题。,Thời gian
+久,jiǔ,lâu,HSK 3,好久不见！,Thời gian
+刻,kè,khắc (15 phút),HSK 3,现在八点一刻。,Thời gian
+结束,jié shù,kết thúc,HSK 3,会议结束了。,Thời gian
+迟到,chí dào,đến muộn,HSK 3,对不起，我迟到了。,Thời gian
+节日,jié rì,ngày lễ,HSK 3,春节是中国最大的节日。,Thời gian
+饱,bǎo,no,HSK 3,我吃饱了。,Ăn uống
+饿,è,đói,HSK 3,我饿了，我们吃饭吧。,Ăn uống
+渴,kě,khát,HSK 3,我很渴，想喝水。,Ăn uống
+甜,tián,ngọt,HSK 3,这个西瓜很甜。,Ăn uống
+菜单,cài dān,thực đơn,HSK 3,服务员，请给我菜单。,Ăn uống
+面包,miàn bāo,bánh mì,HSK 3,我早上吃面包。,Ăn uống
+蛋糕,dàn gāo,bánh ga tô,HSK 3,生日蛋糕很漂亮。,Ăn uống
+啤酒,pí jiǔ,bia,HSK 3,他喜欢喝啤酒。,Ăn uống
+饮料,yǐn liào,đồ uống,HSK 3,你想喝什么饮料？,Ăn uống
+香蕉,xiāng jiāo,quả chuối,HSK 3,猴子喜欢吃香蕉。,Ăn uống
+新鲜,xīn xiān,tươi,HSK 3,这些菜很新鲜。,Ăn uống
+碗,wǎn,cái bát,HSK 3,我吃了两碗米饭。,Ăn uống
+筷子,kuài zi,đũa,HSK 3,你会用筷子吗？,Ăn uống
+盘子,pán zi,cái đĩa,HSK 3,盘子里有苹果。,Ăn uống
+瓶子,píng zi,cái chai,HSK 3,瓶子里没有水了。,Ăn uống
+超市,chāo shì,siêu thị,HSK 3,我去超市买东西。,Mua sắm & tiền bạc
+元,yuán,đồng (đơn vị tiền),HSK 3,这本书二十元。,Mua sắm & tiền bạc
+角,jiǎo,hào (1/10 đồng); góc,HSK 3,五角钱。,Mua sắm & tiền bạc
+花,huā,"hoa; tiêu (tiền, thời gian)",HSK 3,我花了很多钱。,Mua sắm & tiền bạc
+换,huàn,đổi,HSK 3,我想换一件衣服。,Mua sắm & tiền bạc
+银行,yín háng,ngân hàng,HSK 3,我去银行取钱。,Mua sắm & tiền bạc
+衬衫,chèn shān,áo sơ mi,HSK 3,他穿着白衬衫。,Mua sắm & tiền bạc
+裤子,kù zi,quần,HSK 3,这条裤子太长了。,Mua sắm & tiền bạc
+裙子,qún zi,váy,HSK 3,她穿了一条红裙子。,Mua sắm & tiền bạc
+帽子,mào zi,cái mũ,HSK 3,外面很冷，戴上帽子。,Mua sắm & tiền bạc
+皮鞋,pí xié,giày da,HSK 3,这双皮鞋很贵。,Mua sắm & tiền bạc
+包,bāo,"cái túi, cái cặp",HSK 3,我的包在哪儿？,Mua sắm & tiền bạc
+蓝,lán,xanh lam,HSK 3,天很蓝。,Mua sắm & tiền bạc
+绿,lǜ,xanh lá,HSK 3,春天树叶是绿的。,Mua sắm & tiền bạc
+厨房,chú fáng,nhà bếp,HSK 3,妈妈在厨房做饭。,Nhà cửa & đồ dùng
+洗手间,xǐ shǒu jiān,nhà vệ sinh,HSK 3,请问，洗手间在哪儿？,Nhà cửa & đồ dùng
+冰箱,bīng xiāng,tủ lạnh,HSK 3,牛奶在冰箱里。,Nhà cửa & đồ dùng
+空调,kōng tiáo,điều hòa,HSK 3,太热了，开空调吧。,Nhà cửa & đồ dùng
+灯,dēng,đèn,HSK 3,请关灯。,Nhà cửa & đồ dùng
+电梯,diàn tī,thang máy,HSK 3,我们坐电梯上去。,Nhà cửa & đồ dùng
+楼,lóu,tòa nhà; tầng lầu,HSK 3,我家在五楼。,Nhà cửa & đồ dùng
+伞,sǎn,cái ô,HSK 3,下雨了，带伞吧。,Nhà cửa & đồ dùng
+照相机,zhào xiàng jī,máy ảnh,HSK 3,这是我的新照相机。,Nhà cửa & đồ dùng
+照片,zhào piàn,bức ảnh,HSK 3,这是我家的照片。,Nhà cửa & đồ dùng
+地图,dì tú,bản đồ,HSK 3,我们看一下地图。,Nhà cửa & đồ dùng
+打扫,dǎ sǎo,quét dọn,HSK 3,周末我打扫房间。,Nhà cửa & đồ dùng
+搬,bān,"chuyển, dọn (nhà)",HSK 3,我们下个月搬家。,Nhà cửa & đồ dùng
+干净,gān jìng,sạch sẽ,HSK 3,房间很干净。,Nhà cửa & đồ dùng
+旧,jiù,cũ,HSK 3,这件衣服很旧了。,Nhà cửa & đồ dùng
+坏,huài,hỏng; xấu,HSK 3,我的电脑坏了。,Nhà cửa & đồ dùng
+班,bān,lớp,HSK 3,我们班有二十个学生。,Trường học & học tập
+年级,nián jí,khối lớp,HSK 3,我弟弟上三年级。,Trường học & học tập
+校长,xiào zhǎng,hiệu trưởng,HSK 3,校长在办公室。,Trường học & học tập
+黑板,hēi bǎn,bảng đen,HSK 3,老师在黑板上写字。,Trường học & học tập
+笔记本,bǐ jì běn,sổ ghi chép; laptop,HSK 3,这是我的笔记本。,Trường học & học tập
+词典,cí diǎn,từ điển,HSK 3,我可以用一下你的词典吗？,Trường học & học tập
+词语,cí yǔ,từ ngữ,HSK 3,请用这些词语造句。,Trường học & học tập
+句子,jù zi,câu,HSK 3,这个句子很难。,Trường học & học tập
+中文,zhōng wén,tiếng Trung,HSK 3,你会说中文吗？,Trường học & học tập
+数学,shù xué,toán học,HSK 3,我的数学不太好。,Trường học & học tập
+历史,lì shǐ,lịch sử,HSK 3,中国的历史很长。,Trường học & học tập
+文化,wén huà,văn hóa,HSK 3,我对中国文化很感兴趣。,Trường học & học tập
+体育,tǐ yù,"thể dục, thể thao",HSK 3,我喜欢上体育课。,Trường học & học tập
+作业,zuò yè,bài tập về nhà,HSK 3,我还没做完作业。,Trường học & học tập
+复习,fù xí,ôn tập,HSK 3,考试前要好好复习。,Trường học & học tập
+练习,liàn xí,luyện tập; bài tập,HSK 3,我每天练习写汉字。,Trường học & học tập
+教,jiāo,dạy,HSK 3,她教我们汉语。,Trường học & học tập
+成绩,chéng jì,"thành tích, điểm số",HSK 3,他的成绩很好。,Trường học & học tập
+水平,shuǐ píng,trình độ,HSK 3,你的汉语水平很高。,Trường học & học tập
+提高,tí gāo,nâng cao,HSK 3,我想提高我的汉语水平。,Trường học & học tập
+图书馆,tú shū guǎn,thư viện,HSK 3,我在图书馆看书。,Trường học & học tập
+借,jiè,mượn; cho mượn,HSK 3,我想借一本书。,Trường học & học tập
+明白,míng bai,"hiểu, rõ",HSK 3,我明白了。,Trường học & học tập
+了解,liǎo jiě,"hiểu rõ, tìm hiểu",HSK 3,我想了解中国文化。,Trường học & học tập
+清楚,qīng chu,rõ ràng,HSK 3,我听不清楚。,Trường học & học tập
+简单,jiǎn dān,đơn giản,HSK 3,这道题很简单。,Trường học & học tập
+难,nán,khó,HSK 3,汉字难吗？,Trường học & học tập
+容易,róng yì,dễ,HSK 3,这个很容易。,Trường học & học tập
+故事,gù shi,câu chuyện,HSK 3,奶奶给我讲故事。,Trường học & học tập
+办公室,bàn gōng shì,văn phòng,HSK 3,经理在办公室。,Công việc
+经理,jīng lǐ,"giám đốc, quản lý",HSK 3,他是我们公司的经理。,Công việc
+同事,tóng shì,đồng nghiệp,HSK 3,我和同事一起吃饭。,Công việc
+司机,sī jī,tài xế,HSK 3,他是出租车司机。,Công việc
+会议,huì yì,"cuộc họp, hội nghị",HSK 3,下午有一个会议。,Công việc
+请假,qǐng jià,xin nghỉ phép,HSK 3,我生病了，要请假。,Công việc
+完成,wán chéng,hoàn thành,HSK 3,我完成了工作。,Công việc
+解决,jiě jué,giải quyết,HSK 3,这个问题很难解决。,Công việc
+办法,bàn fǎ,"cách, biện pháp",HSK 3,我有一个好办法。,Công việc
+要求,yāo qiú,yêu cầu,HSK 3,经理的要求很高。,Công việc
+检查,jiǎn chá,kiểm tra,HSK 3,请检查一下你的作业。,Công việc
+决定,jué dìng,quyết định,HSK 3,我决定去中国学习。,Công việc
+机会,jī huì,cơ hội,HSK 3,这是一个好机会。,Công việc
+努力,nǔ lì,"nỗ lực, cố gắng",HSK 3,他学习很努力。,Công việc
+认真,rèn zhēn,"nghiêm túc, chăm chỉ",HSK 3,她工作很认真。,Công việc
+参加,cān jiā,tham gia,HSK 3,我参加了比赛。,Công việc
+举行,jǔ xíng,"tổ chức, cử hành",HSK 3,比赛在周六举行。,Công việc
+需要,xū yào,cần,HSK 3,你需要帮助吗？,Công việc
+重要,zhòng yào,quan trọng,HSK 3,这件事情很重要。,Công việc
+地铁,dì tiě,tàu điện ngầm,HSK 3,我坐地铁上班。,Đi lại & địa điểm
+船,chuán,"thuyền, tàu thủy",HSK 3,我们坐船去吧。,Đi lại & địa điểm
+骑,qí,"cưỡi, đi (xe đạp, ngựa)",HSK 3,我骑自行车去学校。,Đi lại & địa điểm
+起飞,qǐ fēi,cất cánh,HSK 3,飞机九点起飞。,Đi lại & địa điểm
+护照,hù zhào,hộ chiếu,HSK 3,别忘了带护照。,Đi lại & địa điểm
+行李箱,xíng li xiāng,vali,HSK 3,我的行李箱很重。,Đi lại & địa điểm
+带,dài,"mang theo, dẫn",HSK 3,你带伞了吗？,Đi lại & địa điểm
+接,jiē,đón; nhận,HSK 3,我去机场接你。,Đi lại & địa điểm
+经过,jīng guò,đi qua; trải qua,HSK 3,我每天经过这个公园。,Đi lại & địa điểm
+离开,lí kāi,rời khỏi,HSK 3,他明天离开北京。,Đi lại & địa điểm
+站,zhàn,"đứng; trạm, bến",HSK 3,下一站是北京站。,Đi lại & địa điểm
+地方,dì fang,"nơi, chỗ",HSK 3,这个地方很漂亮。,Đi lại & địa điểm
+附近,fù jìn,"gần đây, lân cận",HSK 3,附近有银行吗？,Đi lại & địa điểm
+街道,jiē dào,đường phố,HSK 3,这条街道很干净。,Đi lại & địa điểm
+城市,chéng shì,thành phố,HSK 3,上海是一个大城市。,Đi lại & địa điểm
+国家,guó jiā,"quốc gia, đất nước",HSK 3,你去过哪些国家？,Đi lại & địa điểm
+世界,shì jiè,thế giới,HSK 3,我想去世界各地旅游。,Đi lại & địa điểm
+公园,gōng yuán,công viên,HSK 3,我们去公园散步吧。,Đi lại & địa điểm
+东,dōng,phía đông,HSK 3,太阳从东边出来。,Đi lại & địa điểm
+西,xī,phía tây,HSK 3,银行在学校西边。,Đi lại & địa điểm
+南,nán,phía nam,HSK 3,我家在城市的南边。,Đi lại & địa điểm
+北方,běi fāng,"phương bắc, miền bắc",HSK 3,北方的冬天很冷。,Đi lại & địa điểm
+中间,zhōng jiān,ở giữa,HSK 3,坐在中间的是我姐姐。,Đi lại & địa điểm
+向,xiàng,"hướng về, về phía",HSK 3,向左走。,Đi lại & địa điểm
+一直,yì zhí,"luôn, mãi; thẳng",HSK 3,一直往前走。,Đi lại & địa điểm
+春,chūn,mùa xuân,HSK 3,春天来了。,Thời tiết & thiên nhiên
+夏,xià,mùa hè,HSK 3,夏天太热了。,Thời tiết & thiên nhiên
+秋,qiū,mùa thu,HSK 3,我最喜欢秋天。,Thời tiết & thiên nhiên
+冬,dōng,mùa đông,HSK 3,冬天会下雪。,Thời tiết & thiên nhiên
+季节,jì jié,mùa,HSK 3,你喜欢哪个季节？,Thời tiết & thiên nhiên
+刮风,guā fēng,"gió thổi, nổi gió",HSK 3,外面刮风了。,Thời tiết & thiên nhiên
+太阳,tài yáng,mặt trời,HSK 3,今天太阳很大。,Thời tiết & thiên nhiên
+月亮,yuè liang,mặt trăng,HSK 3,今天的月亮很圆。,Thời tiết & thiên nhiên
+云,yún,mây,HSK 3,天上有很多云。,Thời tiết & thiên nhiên
+树,shù,cây,HSK 3,公园里有很多树。,Thời tiết & thiên nhiên
+草,cǎo,cỏ,HSK 3,请不要走在草上。,Thời tiết & thiên nhiên
+河,hé,sông,HSK 3,这条河很长。,Thời tiết & thiên nhiên
+黄河,huáng hé,sông Hoàng Hà,HSK 3,黄河是中国第二长的河。,Thời tiết & thiên nhiên
+环境,huán jìng,môi trường,HSK 3,这里的环境很好。,Thời tiết & thiên nhiên
+动物,dòng wù,động vật,HSK 3,你喜欢什么动物？,Thời tiết & thiên nhiên
+熊猫,xióng māo,gấu trúc,HSK 3,熊猫很可爱。,Thời tiết & thiên nhiên
+鸟,niǎo,chim,HSK 3,树上有一只鸟。,Thời tiết & thiên nhiên
+马,mǎ,ngựa,HSK 3,他会骑马。,Thời tiết & thiên nhiên
+鼻子,bí zi,mũi,HSK 3,她的鼻子很高。,Cơ thể & sức khỏe
+耳朵,ěr duo,tai,HSK 3,兔子的耳朵很长。,Cơ thể & sức khỏe
+脸,liǎn,mặt,HSK 3,洗脸了吗？,Cơ thể & sức khỏe
+口,kǒu,miệng; nhân khẩu,HSK 3,我家有五口人。,Cơ thể & sức khỏe
+头发,tóu fa,tóc,HSK 3,她的头发很长。,Cơ thể & sức khỏe
+脚,jiǎo,bàn chân,HSK 3,我的脚很疼。,Cơ thể & sức khỏe
+腿,tuǐ,"chân, cẳng chân",HSK 3,他的腿很长。,Cơ thể & sức khỏe
+疼,téng,đau,HSK 3,我头疼。,Cơ thể & sức khỏe
+发烧,fā shāo,sốt,HSK 3,孩子发烧了。,Cơ thể & sức khỏe
+感冒,gǎn mào,cảm cúm,HSK 3,我感冒了。,Cơ thể & sức khỏe
+健康,jiàn kāng,"khỏe mạnh, sức khỏe",HSK 3,身体健康最重要。,Cơ thể & sức khỏe
+锻炼,duàn liàn,"rèn luyện, tập thể dục",HSK 3,我每天锻炼身体。,Cơ thể & sức khỏe
+刷牙,shuā yá,đánh răng,HSK 3,睡觉前要刷牙。,Cơ thể & sức khỏe
+洗澡,xǐ zǎo,tắm,HSK 3,我晚上洗澡。,Cơ thể & sức khỏe
+舒服,shū fu,"dễ chịu, thoải mái",HSK 3,我今天不太舒服。,Cơ thể & sức khỏe
+胖,pàng,béo,HSK 3,我最近胖了。,Cơ thể & sức khỏe
+瘦,shòu,gầy,HSK 3,她很瘦。,Cơ thể & sức khỏe
+矮,ǎi,thấp (người),HSK 3,我比哥哥矮。,Cơ thể & sức khỏe
+爱好,ài hào,sở thích,HSK 3,你有什么爱好？,Sở thích & giải trí
+兴趣,xìng qù,hứng thú,HSK 3,我对音乐很有兴趣。,Sở thích & giải trí
+感兴趣,gǎn xìng qù,cảm thấy hứng thú,HSK 3,我对历史感兴趣。,Sở thích & giải trí
+音乐,yīn yuè,âm nhạc,HSK 3,我喜欢听音乐。,Sở thích & giải trí
+游戏,yóu xì,trò chơi,HSK 3,孩子们在玩游戏。,Sở thích & giải trí
+比赛,bǐ sài,"thi đấu, cuộc thi",HSK 3,明天有足球比赛。,Sở thích & giải trí
+节目,jié mù,"tiết mục, chương trình",HSK 3,这个节目很有意思。,Sở thích & giải trí
+新闻,xīn wén,tin tức,HSK 3,爸爸每天看新闻。,Sở thích & giải trí
+画,huà,vẽ; bức tranh,HSK 3,她画得很好。,Sở thích & giải trí
+爬山,pá shān,leo núi,HSK 3,周末我们去爬山。,Sở thích & giải trí
+礼物,lǐ wù,quà tặng,HSK 3,这是送你的礼物。,Sở thích & giải trí
+安静,ān jìng,yên tĩnh,HSK 3,图书馆里很安静。,Tính chất & cảm xúc
+聪明,cōng ming,thông minh,HSK 3,这个孩子很聪明。,Tính chất & cảm xúc
+可爱,kě ài,đáng yêu,HSK 3,你的猫真可爱。,Tính chất & cảm xúc
+热情,rè qíng,nhiệt tình,HSK 3,中国人很热情。,Tính chất & cảm xúc
+满意,mǎn yì,hài lòng,HSK 3,你对这个房间满意吗？,Tính chất & cảm xúc
+生气,shēng qì,tức giận,HSK 3,别生气了。,Tính chất & cảm xúc
+难过,nán guò,buồn,HSK 3,听到这个消息，我很难过。,Tính chất & cảm xúc
+着急,zháo jí,"sốt ruột, lo lắng",HSK 3,别着急，慢慢说。,Tính chất & cảm xúc
+担心,dān xīn,lo lắng,HSK 3,别担心，没问题。,Tính chất & cảm xúc
+害怕,hài pà,sợ,HSK 3,我害怕狗。,Tính chất & cảm xúc
+放心,fàng xīn,yên tâm,HSK 3,放心吧，我会照顾自己。,Tính chất & cảm xúc
+哭,kū,khóc,HSK 3,孩子哭了。,Tính chất & cảm xúc
+奇怪,qí guài,kỳ lạ,HSK 3,真奇怪，他怎么还没来？,Tính chất & cảm xúc
+方便,fāng biàn,thuận tiện,HSK 3,坐地铁很方便。,Tính chất & cảm xúc
+特别,tè bié,đặc biệt,HSK 3,今天特别冷。,Tính chất & cảm xúc
+有名,yǒu míng,nổi tiếng,HSK 3,这家饭店很有名。,Tính chất & cảm xúc
+老,lǎo,già; cũ,HSK 3,我的电脑太老了。,Tính chất & cảm xúc
+短,duǎn,ngắn,HSK 3,这条裙子太短了。,Tính chất & cảm xúc
+低,dī,thấp,HSK 3,今天温度很低。,Tính chất & cảm xúc
+一样,yí yàng,giống nhau,HSK 3,我们的衣服一样。,Tính chất & cảm xúc
+相同,xiāng tóng,"giống nhau, tương đồng",HSK 3,我们有相同的爱好。,Tính chất & cảm xúc
+小心,xiǎo xīn,cẩn thận,HSK 3,路上小心！,Tính chất & cảm xúc
+相信,xiāng xìn,tin tưởng,HSK 3,我相信你。,Tính chất & cảm xúc
+愿意,yuàn yì,"sẵn lòng, muốn",HSK 3,我愿意帮助你。,Tính chất & cảm xúc
+习惯,xí guàn,thói quen; quen với,HSK 3,我已经习惯了这里的生活。,Tính chất & cảm xúc
+记得,jì de,nhớ,HSK 3,你还记得我吗？,Hoạt động hằng ngày
+忘记,wàng jì,quên,HSK 3,我忘记带钱了。,Hoạt động hằng ngày
+认为,rèn wéi,cho rằng,HSK 3,我认为他说得对。,Hoạt động hằng ngày
+以为,yǐ wéi,tưởng rằng,HSK 3,我以为你不来了。,Hoạt động hằng ngày
+打算,dǎ suan,dự định,HSK 3,你打算什么时候去？,Hoạt động hằng ngày
+选择,xuǎn zé,lựa chọn,HSK 3,你选择哪个？,Hoạt động hằng ngày
+拿,ná,"cầm, lấy",HSK 3,请帮我拿一下。,Hoạt động hằng ngày
+放,fàng,"đặt, để; thả",HSK 3,把书放在桌子上。,Hoạt động hằng ngày
+关,guān,đóng; tắt,HSK 3,请关门。,Hoạt động hằng ngày
+用,yòng,dùng,HSK 3,我可以用你的电脑吗？,Hoạt động hằng ngày
+试,shì,thử,HSK 3,我可以试一下这件衣服吗？,Hoạt động hằng ngày
+还,huán,trả lại,HSK 3,我明天还你书。,Hoạt động hằng ngày
+发现,fā xiàn,phát hiện,HSK 3,我发现我的钱包不见了。,Hoạt động hằng ngày
+出现,chū xiàn,xuất hiện,HSK 3,他突然出现了。,Hoạt động hằng ngày
+遇到,yù dào,"gặp phải, gặp",HSK 3,我在路上遇到了老师。,Hoạt động hằng ngày
+变化,biàn huà,"thay đổi, biến đổi",HSK 3,这里的变化很大。,Hoạt động hằng ngày
+影响,yǐng xiǎng,ảnh hưởng,HSK 3,天气影响我的心情。,Hoạt động hằng ngày
+作用,zuò yòng,tác dụng,HSK 3,这个药有什么作用？,Hoạt động hằng ngày
+注意,zhù yì,chú ý,HSK 3,请注意安全。,Hoạt động hằng ngày
+差,chà,kém; thiếu,HSK 3,现在差五分八点。,Hoạt động hằng ngày
+长,zhǎng,mọc; lớn lên,HSK 3,孩子长大了。,Hoạt động hằng ngày
+啊,a,(trợ từ cảm thán),HSK 3,今天天气真好啊！,Từ ngữ pháp
+地,de,(trợ từ trạng ngữ),HSK 3,他高兴地笑了。,Từ ngữ pháp
+把,bǎ,(giới từ đưa tân ngữ lên trước),HSK 3,请把门关上。,Từ ngữ pháp
+被,bèi,"bị, được",HSK 3,我的蛋糕被弟弟吃了。,Từ ngữ pháp
+比较,bǐ jiào,"khá, tương đối; so sánh",HSK 3,今天比较冷。,Từ ngữ pháp
+必须,bì xū,"phải, bắt buộc",HSK 3,你必须吃药。,Từ ngữ pháp
+不但,bú dàn,không những,HSK 3,她不但漂亮，而且很聪明。,Từ ngữ pháp
+而且,ér qiě,mà còn,HSK 3,这个菜便宜，而且好吃。,Từ ngữ pháp
+除了,chú le,"ngoài ra, trừ",HSK 3,除了他，大家都来了。,Từ ngữ pháp
+当然,dāng rán,đương nhiên,HSK 3,当然可以！,Từ ngữ pháp
+多么,duō me,"biết bao, xiết bao",HSK 3,这里多么漂亮啊！,Từ ngữ pháp
+更,gèng,"càng, hơn nữa",HSK 3,他比我更高。,Từ ngữ pháp
+跟,gēn,"với, cùng",HSK 3,我跟你一起去。,Từ ngữ pháp
+根据,gēn jù,"căn cứ, dựa vào",HSK 3,根据天气预报，明天下雨。,Từ ngữ pháp
+关于,guān yú,về (việc gì),HSK 3,这是一本关于中国的书。,Từ ngữ pháp
+还是,hái shi,hay là; vẫn,HSK 3,你喝茶还是咖啡？,Từ ngữ pháp
+或者,huò zhě,hoặc,HSK 3,你可以今天或者明天来。,Từ ngữ pháp
+几乎,jī hū,hầu như,HSK 3,他几乎每天都跑步。,Từ ngữ pháp
+极,jí,cực kỳ,HSK 3,这个菜好吃极了。,Từ ngữ pháp
+其实,qí shí,thực ra,HSK 3,其实我不喜欢吃鱼。,Từ ngữ pháp
+其他,qí tā,"khác, cái khác",HSK 3,还有其他问题吗？,Từ ngữ pháp
+如果,rú guǒ,nếu,HSK 3,如果明天下雨，我就不去了。,Từ ngữ pháp
+突然,tū rán,đột nhiên,HSK 3,天突然下雨了。,Từ ngữ pháp
+为,wèi,"vì, cho",HSK 3,我为你高兴。,Từ ngữ pháp
+为了,wèi le,"để, nhằm",HSK 3,为了身体健康，他每天跑步。,Từ ngữ pháp
+像,xiàng,"giống, như",HSK 3,她长得很像她妈妈。,Từ ngữ pháp
+一定,yí dìng,nhất định,HSK 3,我一定会来。,Từ ngữ pháp
+一般,yì bān,thông thường; bình thường,HSK 3,我一般七点起床。,Từ ngữ pháp
+一边,yì biān,vừa… vừa…,HSK 3,他一边吃饭一边看电视。,Từ ngữ pháp
+应该,yīng gāi,nên,HSK 3,你应该多休息。,Từ ngữ pháp
+又,yòu,lại (đã xảy ra),HSK 3,他又迟到了。,Từ ngữ pháp
+越,yuè,càng… càng…,HSK 3,雨越下越大。,Từ ngữ pháp
+只,zhǐ,chỉ,HSK 3,我只有一个妹妹。,Từ ngữ pháp
+主要,zhǔ yào,chủ yếu,HSK 3,我主要学习口语。,Từ ngữ pháp
+总是,zǒng shì,luôn luôn,HSK 3,他总是很忙。,Từ ngữ pháp
+经常,jīng cháng,thường xuyên,HSK 3,我经常去图书馆。,Từ ngữ pháp
+才,cái,"mới (muộn, khó khăn)",HSK 3,他十点才起床。,Từ ngữ pháp
+先,xiān,trước tiên,HSK 3,你先走吧。,Từ ngữ pháp

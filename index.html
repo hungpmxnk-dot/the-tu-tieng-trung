@@ -121,6 +121,7 @@ kbd{font-family:inherit;font-size:12px;background:var(--surface-2);border:1px so
 
   <div class="toolbar" id="toolbar">
     <select id="lesson"></select>
+    <select id="topic" class="hidden"></select>
     <label class="chip"><input type="checkbox" id="reverse"> Đảo chiều (Việt → Trung)</label>
   </div>
 
@@ -239,8 +240,9 @@ const ALIASES = {
   hanzi: ['han tu','chu han','hanzi','tieng trung','chinese','tu vung','tu'],
   pinyin: ['pinyin','phien am'],
   nghia: ['nghia','tieng viet','meaning','dich'],
-  bai: ['bai','chu de','lesson','nhom'],
-  vidu: ['vi du','cau vi du','example']
+  bai: ['bai','cap do','hsk','lesson','level'],
+  vidu: ['vi du','cau vi du','example'],
+  chude: ['chu de','topic','nhom']
 };
 function mapHeader(row){
   const map = {};
@@ -270,7 +272,7 @@ function parseCSV(text){
     const id = hanzi + '|' + nghia;
     if(seen.has(id)) continue;
     seen.add(id);
-    out.push({ id, hanzi, pinyin, nghia, bai: g('bai') || 'Chưa phân bài', vidu: g('vidu') });
+    out.push({ id, hanzi, pinyin, nghia, bai: g('bai') || 'Chưa phân bài', vidu: g('vidu'), chude: g('chude') });
   }
   return out;
 }
@@ -287,7 +289,7 @@ function toCsvUrl(u){
 
 /* ---------- trạng thái ---------- */
 const S = {
-  words: [], tab: 'fc', lesson: store.get('zh-lesson', 'all'), reverse: store.get('zh-reverse', false),
+  words: [], tab: 'fc', lesson: store.get('zh-lesson', 'all'), topic: store.get('zh-topic', 'all'), reverse: store.get('zh-reverse', false),
   prog: store.get('zh-progress', {})
 };
 const box = w => (S.prog[w.id] && S.prog[w.id].box) || 0;
@@ -296,7 +298,19 @@ function setBox(w, b){
   p.box = Math.max(0, Math.min(4, b));
   S.prog[w.id] = p; store.set('zh-progress', S.prog);
 }
-function filtered(){ return S.lesson === 'all' ? S.words : S.words.filter(w => w.bai === S.lesson); }
+const byLesson = () => S.lesson === 'all' ? S.words : S.words.filter(w => w.bai === S.lesson);
+function filtered(){ const ws = byLesson(); return S.topic === 'all' ? ws : ws.filter(w => w.chude === S.topic); }
+function renderTopics(){
+  const ws = byLesson();
+  const topics = [...new Set(ws.map(w => w.chude).filter(Boolean))];
+  const sel = $('#topic');
+  sel.classList.toggle('hidden', !topics.length);
+  if(S.topic !== 'all' && !topics.includes(S.topic)) S.topic = 'all';
+  sel.innerHTML = `<option value="all">Mọi chủ đề</option>` +
+    topics.map(t => `<option value="${esc(t)}">${esc(t)} (${ws.filter(w => w.chude === t).length})</option>`).join('');
+  sel.value = S.topic;
+}
+const tagOf = w => w.chude ? `${w.bai} · ${w.chude}` : w.bai;
 
 function showMsg(text, err){
   const m = $('#msg');
@@ -336,9 +350,10 @@ async function loadData(){
 function afterLoad(){
   const lessons = [...new Set(S.words.map(w => w.bai))];
   if(S.lesson !== 'all' && !lessons.includes(S.lesson)) S.lesson = 'all';
-  $('#lesson').innerHTML = `<option value="all">Tất cả các bài (${S.words.length} từ)</option>` +
+  $('#lesson').innerHTML = `<option value="all">Tất cả cấp độ (${S.words.length} từ)</option>` +
     lessons.map(l => `<option value="${esc(l)}">${esc(l)} (${S.words.filter(w => w.bai === l).length} từ)</option>`).join('');
   $('#lesson').value = S.lesson;
+  renderTopics();
   startFC(); startQuiz(); renderStats();
 }
 
@@ -381,7 +396,7 @@ function renderFC(){
   $('#fcBar').style.width = FC.total ? (done / FC.total * 100) + '%' : '0';
   if(!w){ $('#fcBox').textContent = ''; return; }
   $('#fcBox').textContent = `Mức nhớ: ${box(w)}/4`;
-  $('#fcTag').textContent = $('#fcTag2').textContent = w.bai;
+  $('#fcTag').textContent = $('#fcTag2').textContent = tagOf(w);
   // đợi lật lại xong mới đổi nội dung mặt sau để không lộ đáp án
   setTimeout(() => {
     $('#fcFront').innerHTML = S.reverse
@@ -432,7 +447,7 @@ function nextQ(){
   const same = pool.filter(v => S.words.some(x => x[field] === v && x.bai === w.bai));
   const distract = [...new Set([...same, ...pool])].slice(0, 3);
   Q.opts = shuffle([w[field], ...distract]);
-  $('#qTag').textContent = w.bai + (Q.wrong.has(w.id) ? ' · hỏi lại' : '');
+  $('#qTag').textContent = tagOf(w) + (Q.wrong.has(w.id) ? ' · hỏi lại' : '');
   $('#qPrompt').innerHTML = S.reverse
     ? `<div class="mid">${esc(w.nghia)}</div>`
     : `<div class="big zh">${esc(w.hanzi)}</div>`;
@@ -514,7 +529,8 @@ $('#useDemo').onclick = () => { store.set('zh-url', ''); $('#url').value = ''; l
 $('#resetProg').onclick = () => { if(confirm('Xoá toàn bộ tiến độ ghi nhớ?')){ S.prog = {}; store.set('zh-progress', {}); afterLoad(); } };
 $('#reloadBtn').onclick = loadData;
 
-$('#lesson').onchange = e => { S.lesson = e.target.value; store.set('zh-lesson', S.lesson); startFC(); startQuiz(); };
+$('#lesson').onchange = e => { S.lesson = e.target.value; store.set('zh-lesson', S.lesson); renderTopics(); store.set('zh-topic', S.topic); startFC(); startQuiz(); };
+$('#topic').onchange = e => { S.topic = e.target.value; store.set('zh-topic', S.topic); startFC(); startQuiz(); };
 $('#reverse').checked = S.reverse;
 $('#reverse').onchange = e => { S.reverse = e.target.checked; store.set('zh-reverse', S.reverse); $('#fcFront').innerHTML = ''; startFC(); startQuiz(); };
 

@@ -1,17 +1,19 @@
 /**
- * Tự điền Pinyin cho Google Sheet "Thẻ tiếng Trung".
+ * Tự điền Pinyin và Nghĩa cho Google Sheet "Thẻ tiếng Trung".
  *
- * - Gõ chữ Hán vào cột A  →  cột B (Pinyin) tự được điền.
- * - Pinyin bạn tự gõ sẽ được giữ nguyên, script không ghi đè.
- * - Sửa chữ Hán: nếu pinyin cũ là do script điền thì được cập nhật theo.
- * - Menu "Pinyin" → "Điền pinyin cho các ô còn trống" để điền cho từ đã có sẵn.
+ * - Gõ chữ Hán vào cột A  →  cột B (Pinyin) và cột C (Nghĩa) tự được điền.
+ * - Ô bạn tự gõ sẽ được giữ nguyên, script không ghi đè.
+ * - Sửa chữ Hán: ô nào do script điền trước đó thì được cập nhật theo.
+ * - Menu "Pinyin" → "Điền cho các ô còn trống" để điền cho các dòng đã có sẵn.
  *
- * Dùng thư viện pinyin-pro (nhận diện theo từ nên đọc đúng chữ đa âm, vd 银行 → yín háng).
- * Thanh nhẹ chưa nhận được (谢谢 → xiè xiè): sửa tay ở cột B, script sẽ giữ nguyên.
+ * Pinyin: thư viện pinyin-pro (nhận diện theo từ nên đọc đúng chữ đa âm, vd 银行 → yín háng).
+ *   Thanh nhẹ chưa nhận được (谢谢 → xiè xiè): sửa tay ở cột B, script sẽ giữ nguyên.
+ * Nghĩa: Google Dịch (LanguageApp). Với từ đơn lẻ, bản dịch đôi khi chưa sát — nên xem lại.
  */
 
 const COT_HAN_TU = 1;   // cột A
 const COT_PINYIN = 2;   // cột B
+const COT_NGHIA = 3;    // cột C
 const DONG_TIEU_DE = 1; // dòng 1 là tiêu đề
 const LIB_URL = 'https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js';
 
@@ -19,12 +21,12 @@ const LIB_URL = 'https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js';
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('Pinyin')
-    .addItem('Bật tự động điền pinyin', 'batTuDong')
-    .addItem('Điền pinyin cho các ô còn trống', 'dienTatCa')
+    .addItem('Bật tự động điền pinyin + nghĩa', 'batTuDong')
+    .addItem('Điền cho các ô còn trống', 'dienTatCa')
     .addToUi();
 }
 
-/** Tạo trigger để mỗi lần sửa ô chữ Hán thì tự điền pinyin (chỉ cần chạy 1 lần). */
+/** Tạo trigger để mỗi lần sửa ô chữ Hán thì tự điền (chỉ cần chạy 1 lần). */
 function batTuDong() {
   const ss = SpreadsheetApp.getActive();
   const daCo = ScriptApp.getProjectTriggers()
@@ -33,52 +35,66 @@ function batTuDong() {
     ScriptApp.newTrigger('khiSuaO').forSpreadsheet(ss).onEdit().create();
   }
   dienTatCa();
-  ss.toast('Đã bật. Từ giờ gõ chữ Hán ở cột A, pinyin sẽ tự hiện ở cột B.', 'Pinyin', 6);
+  ss.toast('Đã bật. Gõ chữ Hán ở cột A, pinyin và nghĩa sẽ tự hiện ở cột B, C.', 'Pinyin', 6);
 }
 
-/** Điền pinyin cho mọi dòng có chữ Hán mà cột Pinyin còn trống. */
+/** Điền pinyin + nghĩa cho mọi dòng có chữ Hán mà ô còn trống. */
 function dienTatCa() {
   const sh = SpreadsheetApp.getActiveSheet();
   const last = sh.getLastRow();
   if (last <= DONG_TIEU_DE) return;
-  const n = last - DONG_TIEU_DE;
-  const han = sh.getRange(DONG_TIEU_DE + 1, COT_HAN_TU, n, 1).getValues();
-  const pyRange = sh.getRange(DONG_TIEU_DE + 1, COT_PINYIN, n, 1);
-  const py = pyRange.getValues();
-  let dem = 0;
-  for (let i = 0; i < n; i++) {
-    const h = String(han[i][0]).trim();
-    if (h && !String(py[i][0]).trim()) { py[i][0] = taoPinyin(h); dem++; }
-  }
-  if (dem) pyRange.setValues(py);
-  SpreadsheetApp.getActive().toast(`Đã điền pinyin cho ${dem} từ.`, 'Pinyin', 4);
+  const dem = xuLyDong_(sh, DONG_TIEU_DE + 1, last - DONG_TIEU_DE, null);
+  SpreadsheetApp.getActive().toast(`Đã điền ${dem} ô.`, 'Pinyin', 4);
 }
 
 /* ---------- trigger khi sửa ô ---------- */
 function khiSuaO(e) {
   const r = e.range;
   if (r.getColumn() > COT_HAN_TU || r.getLastColumn() < COT_HAN_TU) return;
-  const sh = r.getSheet();
   const dau = Math.max(r.getRow(), DONG_TIEU_DE + 1);
   const cuoi = r.getLastRow();
   if (cuoi < dau) return;
-  const n = cuoi - dau + 1;
+  const motO = r.getNumRows() === 1 && r.getNumColumns() === 1;
+  const hanCu = motO && e.oldValue ? String(e.oldValue).trim() : null;
+  xuLyDong_(r.getSheet(), dau, cuoi - dau + 1, hanCu);
+}
 
-  const han = sh.getRange(dau, COT_HAN_TU, n, 1).getValues();
-  const pyRange = sh.getRange(dau, COT_PINYIN, n, 1);
-  const py = pyRange.getValues();
-  const motO = n === 1 && r.getNumRows() === 1;
-  let doi = false;
-
-  for (let i = 0; i < n; i++) {
-    const h = String(han[i][0]).trim();
-    const cu = String(py[i][0]).trim();
-    if (!h) continue;
-    // Ghi khi pinyin trống, hoặc khi pinyin cũ chính là do script tạo từ chữ Hán cũ
-    const pyCuDoScript = motO && e.oldValue && cu === taoPinyin(String(e.oldValue).trim());
-    if (!cu || pyCuDoScript) { py[i][0] = taoPinyin(h); doi = true; }
+/**
+ * Điền cột B, C cho n dòng bắt đầu từ dòng `dau`.
+ * hanCu: chữ Hán trước khi sửa (chỉ có khi sửa 1 ô) — dùng để nhận ra ô do script điền.
+ */
+function xuLyDong_(sh, dau, n, hanCu) {
+  const data = sh.getRange(dau, COT_HAN_TU, n, COT_NGHIA).getValues();
+  const pyCu = hanCu ? taoPinyin(hanCu) : null;
+  const nghiaCu = hanCu ? dich_(hanCu) : null;
+  const py = [], nghia = [];
+  let dem = 0;
+  data.forEach(row => {
+    const h = String(row[COT_HAN_TU - 1]).trim();
+    let p = row[COT_PINYIN - 1], m = row[COT_NGHIA - 1];
+    if (h) {
+      const pStr = String(p).trim(), mStr = String(m).trim();
+      if (!pStr || (pyCu && pStr === pyCu)) { p = taoPinyin(h); dem++; }
+      if (!mStr || (nghiaCu && mStr === nghiaCu)) { m = dich_(h); dem++; }
+    }
+    py.push([p]); nghia.push([m]);
+  });
+  if (dem) {
+    sh.getRange(dau, COT_PINYIN, n, 1).setValues(py);
+    sh.getRange(dau, COT_NGHIA, n, 1).setValues(nghia);
   }
-  if (doi) pyRange.setValues(py);
+  return dem;
+}
+
+/* ---------- dịch nghĩa ---------- */
+function dich_(hanTu) {
+  if (!/[㐀-鿿]/.test(hanTu)) return '';
+  try {
+    const t = LanguageApp.translate(hanTu, 'zh-CN', 'vi');
+    return t ? t.charAt(0).toLowerCase() + t.slice(1) : '';
+  } catch (err) {
+    return '';
+  }
 }
 
 /* ---------- chuyển chữ Hán → pinyin ---------- */
