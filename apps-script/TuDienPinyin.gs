@@ -23,6 +23,8 @@ function onOpen() {
     .createMenu('Pinyin')
     .addItem('Bật tự động điền pinyin + nghĩa', 'batTuDong')
     .addItem('Điền cho các ô còn trống', 'dienTatCa')
+    .addSeparator()
+    .addItem('Lấy mã kết nối cho app (thêm từ từ web)', 'hienMaKetNoi')
     .addToUi();
 }
 
@@ -132,4 +134,81 @@ function layMaThuVien_() {
   parts.pp_n = String(i);
   try { cache.putAll(parts, 21600); } catch (err) { /* bỏ qua nếu đệm đầy */ }
   return code;
+}
+
+/* =====================================================================
+ * THÊM TỪ TỪ APP (Web App)
+ * Cài đặt: Triển khai → Tùy chọn triển khai mới → Loại: Ứng dụng web
+ *          Thực thi dưới dạng: Tôi · Người có quyền truy cập: Bất kỳ ai
+ * Rồi dán URL ứng dụng web + mã kết nối (menu Pinyin) vào tab Cài đặt của app.
+ * ===================================================================== */
+
+/** Thứ tự cột trong Sheet (đếm từ 1). */
+const COT = { hanzi: 1, pinyin: 2, nghia: 3, capdo: 4, vidu: 5, chude: 6, hanviet: 7 };
+
+/** Tạo (nếu chưa có) và hiện mã kết nối — app phải gửi đúng mã này mới thêm được từ. */
+function hienMaKetNoi() {
+  const props = PropertiesService.getScriptProperties();
+  let ma = props.getProperty('MA_KET_NOI');
+  if (!ma) {
+    ma = Utilities.getUuid().replace(/-/g, '').slice(0, 12);
+    props.setProperty('MA_KET_NOI', ma);
+  }
+  SpreadsheetApp.getUi().alert(
+    'Mã kết nối của bạn: ' + ma + '\n\n' +
+    'Dán mã này vào app → tab Cài đặt → "Mã kết nối".\n' +
+    'Không chia sẻ mã cho người khác (ai có mã đều thêm được từ vào bảng).'
+  );
+}
+
+function doGet() {
+  return traVe_({ ok: true, msg: 'Web App đang chạy' });
+}
+
+function doPost(e) {
+  let body;
+  try { body = JSON.parse(e.postData.contents); } catch (err) { return traVe_({ ok: false, error: 'Dữ liệu gửi lên không hợp lệ' }); }
+  const ma = PropertiesService.getScriptProperties().getProperty('MA_KET_NOI');
+  if (!ma || body.key !== ma) return traVe_({ ok: false, error: 'Sai mã kết nối' });
+
+  if (body.action === 'lookup') {
+    const h = String(body.hanzi || '').trim();
+    return traVe_({ ok: true, pinyin: taoPinyin(h), nghia: dich_(h) });
+  }
+  if (body.action === 'add') return traVe_(themTu_(body.word || {}));
+  return traVe_({ ok: false, error: 'Không rõ thao tác' });
+}
+
+function themTu_(w) {
+  const hanzi = String(w.hanzi || '').trim();
+  if (!/[㐀-鿿]/.test(hanzi)) return { ok: false, error: 'Chưa nhập chữ Hán' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    const last = sh.getLastRow();
+    if (last > 1) {
+      const co = sh.getRange(2, COT.hanzi, last - 1, 1).getValues().some(r => String(r[0]).trim() === hanzi);
+      if (co && !w.force) return { ok: false, error: 'exists' };
+    }
+    const row = [];
+    row[COT.hanzi - 1] = hanzi;
+    row[COT.pinyin - 1] = String(w.pinyin || '').trim() || taoPinyin(hanzi);
+    row[COT.nghia - 1] = String(w.nghia || '').trim() || dich_(hanzi);
+    row[COT.capdo - 1] = String(w.capdo || '').trim() || 'Từ của tôi';
+    row[COT.vidu - 1] = String(w.vidu || '').trim();
+    row[COT.chude - 1] = String(w.chude || '').trim();
+    row[COT.hanviet - 1] = String(w.hanviet || '').trim();
+    sh.getRange(last + 1, 1, 1, row.length).setValues([row]);
+    return {
+      ok: true, row: last + 1,
+      word: { hanzi, pinyin: row[1], nghia: row[2], capdo: row[3], vidu: row[4], chude: row[5], hanviet: row[6] }
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function traVe_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
