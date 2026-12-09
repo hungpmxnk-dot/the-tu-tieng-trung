@@ -443,9 +443,10 @@ function nextQ(){
   Q.answered = false;
   const field = S.reverse ? 'hanzi' : 'nghia';
   const pool = shuffle([...new Set(S.words.map(x => x[field]).filter(v => v !== w[field]))]);
-  // ưu tiên đáp án nhiễu cùng bài để khó hơn
-  const same = pool.filter(v => S.words.some(x => x[field] === v && x.bai === w.bai));
-  const distract = [...new Set([...same, ...pool])].slice(0, 3);
+  // ưu tiên đáp án nhiễu cùng chủ đề, rồi cùng cấp độ, để khó hơn
+  const sameTopic = w.chude ? pool.filter(v => S.words.some(x => x[field] === v && x.chude === w.chude)) : [];
+  const sameLevel = pool.filter(v => S.words.some(x => x[field] === v && x.bai === w.bai));
+  const distract = [...new Set([...sameTopic, ...sameLevel, ...pool])].slice(0, 3);
   Q.opts = shuffle([w[field], ...distract]);
   $('#qTag').textContent = tagOf(w) + (Q.wrong.has(w.id) ? ' · hỏi lại' : '');
   $('#qPrompt').innerHTML = S.reverse
