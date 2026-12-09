@@ -304,8 +304,9 @@ function showMsg(text, err){
   m.textContent = text; m.className = 'notice' + (err ? ' err' : '');
 }
 
+const DEFAULT_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vReRKpoc7TQiaKnZvbCMlOPC4TkXW4pZilYtpdSuINWjleg8-XF5J9hLzViwY1OEDFcXtvQ7AFvcUw_/pubhtml';
 async function loadData(){
-  const url = store.get('zh-url', '');
+  const url = store.get('zh-url', DEFAULT_URL);
   if(!url){
     S.words = parseCSV(DEMO);
     showMsg('Đang dùng dữ liệu mẫu. Vào tab “Cài đặt” để kết nối Google Sheet của bạn.');
@@ -318,7 +319,11 @@ async function loadData(){
     const text = await res.text();
     if(/^\s*<(!doctype|html)/i.test(text)) throw new Error('Link trả về trang web, không phải CSV');
     const words = parseCSV(text);
-    if(!words.length) throw new Error('Không tìm thấy từ nào (kiểm tra cột Hán tự và Nghĩa)');
+    if(!words.length){
+      S.words = parseCSV(DEMO);
+      showMsg('Google Sheet của bạn chưa có từ nào (cần ít nhất cột Hán tự và Nghĩa). Đang hiện dữ liệu mẫu — nhập từ vào Sheet rồi bấm ↻ Tải lại (Google cập nhật bản công bố sau khoảng 5 phút).', true);
+      return afterLoad();
+    }
     S.words = words; store.set('zh-cache', text);
     showMsg('');
   }catch(e){
@@ -503,7 +508,7 @@ function renderStats(){
   $('#stats').innerHTML = `<div class="stat"><b>${S.words.length}</b><span>Tổng số từ</span></div>` +
     c.map((n, i) => `<div class="stat"><b>${n}</b><span>${labels[i]}</span></div>`).join('');
 }
-$('#url').value = store.get('zh-url', '');
+$('#url').value = store.get('zh-url', DEFAULT_URL);
 $('#saveUrl').onclick = () => { store.set('zh-url', $('#url').value.trim()); loadData(); };
 $('#useDemo').onclick = () => { store.set('zh-url', ''); $('#url').value = ''; loadData(); };
 $('#resetProg').onclick = () => { if(confirm('Xoá toàn bộ tiến độ ghi nhớ?')){ S.prog = {}; store.set('zh-progress', {}); afterLoad(); } };
