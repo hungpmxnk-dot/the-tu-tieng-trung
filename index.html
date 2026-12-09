@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thẻ Từ Tiếng Trung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
+<style>
+:root{
+  --bg:#f6f3ee; --surface:#ffffff; --surface-2:#f0ece4; --text:#1f1b16; --muted:#6b645a;
+  --border:#e2dcd1; --accent:#c0392b; --accent-ink:#ffffff; --ok:#1e8e5a; --ok-bg:#e3f4ea;
+  --bad:#c0392b; --bad-bg:#fbe5e2; --shadow:0 6px 24px rgba(40,30,20,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16130f; --surface:#211d18; --surface-2:#2b2620; --text:#f1ece4; --muted:#a59d90;
+    --border:#3a342c; --accent:#e5604f; --accent-ink:#1a0f0d; --ok:#4cc38a; --ok-bg:#16301f;
+    --bad:#ef6f5e; --bad-bg:#3a1c18; --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16130f; --surface:#211d18; --surface-2:#2b2620; --text:#f1ece4; --muted:#a59d90;
+  --border:#3a342c; --accent:#e5604f; --accent-ink:#1a0f0d; --ok:#4cc38a; --ok-bg:#16301f;
+  --bad:#ef6f5e; --bad-bg:#3a1c18; --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16px;line-height:1.5;min-height:100vh}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+h1{font-size:20px;margin:0;font-weight:700;display:flex;align-items:center;gap:8px}
+h1 .seal{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:18px}
+.tabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:12px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 6px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+select,input[type=text]{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px;min-width:0}
+select{flex:1}
+.btn{font:inherit;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:10px 16px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.sm{padding:7px 12px;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:8px}
+.bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.notice{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.notice.err{background:var(--bad-bg);color:var(--bad)}
+.hidden{display:none!important}
+
+/* Flashcard */
+.scene{perspective:1200px;margin-bottom:14px}
+.card{position:relative;height:340px;transform-style:preserve-3d;transition:transform .45s;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.big{font-size:clamp(56px,16vw,96px);line-height:1.1;font-weight:500;word-break:break-all}
+.mid{font-size:clamp(26px,7vw,36px);font-weight:600}
+.py{font-size:22px;color:var(--accent);margin-top:6px}
+.mean{font-size:22px;font-weight:600;margin-top:8px}
+.ex{font-size:16px;color:var(--muted);margin-top:14px}
+.tag{position:absolute;top:14px;left:16px;font-size:12px;color:var(--muted);background:var(--surface-2);padding:3px 8px;border-radius:99px}
+.speak{position:absolute;top:10px;right:10px;border:0;background:var(--surface-2);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px}
+.hint{font-size:13px;color:var(--muted);margin-top:16px}
+.row{display:flex;gap:10px}
+.row .btn{flex:1;padding:14px}
+
+/* Quiz */
+.qcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:28px 20px;text-align:center;position:relative;margin-bottom:14px;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.reveal{min-height:28px;margin-top:6px}
+.opts{display:grid;gap:10px;margin-bottom:14px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;background:var(--surface);color:var(--text);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:17px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;background:var(--surface-2);display:grid;place-items:center;font-size:13px;color:var(--muted);font-weight:600}
+.opt.zhopt{font-size:26px}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.feedback{font-weight:600;text-align:center;min-height:24px;margin-bottom:10px}
+.feedback.ok{color:var(--ok)} .feedback.bad{color:var(--bad)}
+.result{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;text-align:center;box-shadow:var(--shadow)}
+.result .score{font-size:44px;font-weight:700;color:var(--accent)}
+.wlist{list-style:none;padding:0;margin:16px 0;text-align:left;display:grid;gap:6px}
+.wlist li{background:var(--surface-2);border-radius:10px;padding:8px 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.wlist .zh{font-size:20px}
+
+/* Settings */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px}
+.panel h2{font-size:16px;margin:0 0 10px}
+.panel ol{padding-left:20px;margin:0;color:var(--muted);font-size:14px}
+.panel ol li{margin-bottom:4px}
+.urlrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.urlrow input{flex:1 1 240px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.stat{background:var(--surface-2);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+kbd{font-family:inherit;font-size:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:0 5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="seal zh">学</span>Thẻ Từ Tiếng Trung</h1>
+    <button class="btn sm" id="reloadBtn" title="Tải lại dữ liệu từ Google Sheet">↻ Tải lại</button>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="fc" class="on">Thẻ lật</button>
+    <button data-tab="quiz">Trắc nghiệm</button>
+    <button data-tab="set">Cài đặt</button>
+  </nav>
+
+  <div id="msg" class="notice hidden"></div>
+
+  <div class="toolbar" id="toolbar">
+    <select id="lesson"></select>
+    <label class="chip"><input type="checkbox" id="reverse"> Đảo chiều (Việt → Trung)</label>
+  </div>
+
+  <!-- Flashcard -->
+  <section id="tab-fc">
+    <div class="meta"><span id="fcCount"></span><span id="fcBox"></span></div>
+    <div class="bar"><i id="fcBar"></i></div>
+    <div id="fcArea">
+      <div class="scene">
+        <div class="card" id="card">
+          <div class="face front">
+            <span class="tag" id="fcTag"></span>
+            <button class="speak" data-speak title="Nghe phát âm">🔊</button>
+            <div id="fcFront"></div>
+            <div class="hint">Chạm để lật · <kbd>Space</kbd></div>
+          </div>
+          <div class="face back">
+            <span class="tag" id="fcTag2"></span>
+            <button class="speak" data-speak title="Nghe phát âm">🔊</button>
+            <div class="big zh" id="fcHanzi"></div>
+            <div class="py" id="fcPinyin"></div>
+            <div class="mean" id="fcMean"></div>
+            <div class="ex zh" id="fcEx"></div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn bad" id="fcNo">✗ Chưa nhớ <kbd>1</kbd></button>
+        <button class="btn ok" id="fcYes">✓ Đã nhớ <kbd>2</kbd></button>
+      </div>
+    </div>
+    <div id="fcDone" class="result hidden">
+      <div class="score">🎉</div>
+      <p>Bạn đã ôn hết thẻ trong lượt này.</p>
+      <button class="btn primary" id="fcRestart">Ôn lượt mới</button>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="tab-quiz" class="hidden">
+    <div class="meta"><span id="qCount"></span><span id="qScore"></span></div>
+    <div class="bar"><i id="qBar"></i></div>
+    <div id="qArea">
+      <div class="qcard">
+        <span class="tag" id="qTag"></span>
+        <button class="speak" data-speak title="Nghe phát âm">🔊</button>
+        <div id="qPrompt"></div>
+        <div class="reveal" id="qReveal"></div>
+      </div>
+      <div class="opts" id="qOpts"></div>
+      <div class="feedback" id="qFb"></div>
+      <button class="btn primary hidden" id="qNext" style="width:100%">Tiếp tục <kbd>Enter</kbd></button>
+    </div>
+    <div id="qDone" class="result hidden">
+      <div class="score" id="qFinal"></div>
+      <p id="qFinalTxt"></p>
+      <ul class="wlist" id="qWrongList"></ul>
+      <div class="row">
+        <button class="btn" id="qRestart">Làm lại tất cả</button>
+        <button class="btn primary" id="qRetryWrong">Ôn lại từ sai</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="tab-set" class="hidden">
+    <div class="panel">
+      <h2>Kết nối Google Sheet</h2>
+      <ol>
+        <li>Tạo Google Sheet với các cột: <b>Hán tự · Pinyin · Nghĩa · Bài · Ví dụ</b> (Pinyin, Bài, Ví dụ có thể để trống — app tự tạo pinyin).</li>
+        <li>Vào <b>Tệp → Chia sẻ → Công bố lên web</b>, chọn trang tính, định dạng <b>CSV</b>, bấm Công bố.</li>
+        <li>Dán link vào ô dưới. (Link chia sẻ thường dạng <i>…/edit</i> cũng được nếu Sheet để “Bất kỳ ai có đường liên kết”.)</li>
+      </ol>
+      <div class="urlrow">
+        <input type="text" id="url" placeholder="https://docs.google.com/spreadsheets/…">
+        <button class="btn primary" id="saveUrl">Lưu & tải</button>
+      </div>
+      <div class="urlrow"><button class="btn sm" id="useDemo">Dùng dữ liệu mẫu</button></div>
+    </div>
+    <div class="panel">
+      <h2>Tiến độ ghi nhớ</h2>
+      <div class="stats" id="stats"></div>
+      <p style="font-size:13px;color:var(--muted)">Mỗi từ có 5 mức (0 → 4). Trả lời đúng: lên 1 mức. Sai: về mức 0 và sẽ được hỏi lại nhiều hơn. Tiến độ lưu trên trình duyệt của máy này.</p>
+      <button class="btn sm" id="resetProg">Xoá tiến độ</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ---------- tiện ích ---------- */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/\s+/g,' ');
+
+const DEMO = `Hán tự,Pinyin,Nghĩa,Bài,Ví dụ
+你好,nǐ hǎo,xin chào,Bài 1,你好，老师！
+谢谢,xiè xie,cảm ơn,Bài 1,谢谢你！
+再见,zài jiàn,tạm biệt,Bài 1,明天见，再见！
+老师,lǎo shī,giáo viên,Bài 1,他是我的老师。
+学生,,học sinh,Bài 1,我是学生。
+朋友,péng you,bạn bè,Bài 2,他是我的好朋友。
+吃饭,chī fàn,ăn cơm,Bài 2,我们去吃饭吧。
+喝水,hē shuǐ,uống nước,Bài 2,多喝水。
+苹果,píng guǒ,quả táo,Bài 2,我喜欢吃苹果。
+今天,jīn tiān,hôm nay,Bài 3,今天很冷。
+明天,míng tiān,ngày mai,Bài 3,我们明天见。
+工作,gōng zuò,công việc; làm việc,Bài 3,我在北京工作。`;
+
+/* ---------- đọc dữ liệu ---------- */
+const ALIASES = {
+  hanzi: ['han tu','chu han','hanzi','tieng trung','chinese','tu vung','tu'],
+  pinyin: ['pinyin','phien am'],
+  nghia: ['nghia','tieng viet','meaning','dich'],
+  bai: ['bai','chu de','lesson','nhom'],
+  vidu: ['vi du','cau vi du','example']
+};
+function mapHeader(row){
+  const map = {};
+  row.forEach((h, i) => {
+    const n = norm(h);
+    for(const [k, al] of Object.entries(ALIASES)){
+      if(map[k] == null && al.some(a => n === a || n.startsWith(a + ' ') || n.startsWith(a))){ map[k] = i; break; }
+    }
+  });
+  return map;
+}
+function parseCSV(text){
+  const rows = Papa.parse(String(text).replace(/^﻿/, ''), { skipEmptyLines: true }).data;
+  if(!rows.length) return [];
+  let map = mapHeader(rows[0]), start = 1;
+  if(map.hanzi == null || map.nghia == null){
+    map = { hanzi:0, pinyin:1, nghia:2, bai:3, vidu:4 };
+    start = /[㐀-鿿]/.test(rows[0][0] || '') ? 0 : 1;
+  }
+  const out = [], seen = new Set();
+  for(let i = start; i < rows.length; i++){
+    const r = rows[i], g = k => map[k] != null ? String(r[map[k]] ?? '').trim() : '';
+    const hanzi = g('hanzi'), nghia = g('nghia');
+    if(!hanzi || !nghia) continue;
+    let pinyin = g('pinyin');
+    if(!pinyin && window.pinyinPro){ try{ pinyin = pinyinPro.pinyin(hanzi); }catch(e){} }
+    const id = hanzi + '|' + nghia;
+    if(seen.has(id)) continue;
+    seen.add(id);
+    out.push({ id, hanzi, pinyin, nghia, bai: g('bai') || 'Chưa phân bài', vidu: g('vidu') });
+  }
+  return out;
+}
+function toCsvUrl(u){
+  u = u.trim();
+  const gid = (u.match(/gid=(\d+)/) || [])[1];
+  if(/output=csv|format=csv|out:csv/.test(u)) return u;
+  let m = u.match(/\/spreadsheets\/d\/e\/([\w-]+)/);
+  if(m) return `https://docs.google.com/spreadsheets/d/e/${m[1]}/pub?output=csv` + (gid ? `&gid=${gid}` : '');
+  m = u.match(/\/spreadsheets\/d\/([\w-]+)/);
+  if(m) return `https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv` + (gid ? `&gid=${gid}` : '');
+  return u;
+}
+
+/* ---------- trạng thái ---------- */
+const S = {
+  words: [], tab: 'fc', lesson: store.get('zh-lesson', 'all'), reverse: store.get('zh-reverse', false),
+  prog: store.get('zh-progress', {})
+};
+const box = w => (S.prog[w.id] && S.prog[w.id].box) || 0;
+function setBox(w, b){
+  const p = S.prog[w.id] || { box:0, right:0, wrong:0 };
+  p.box = Math.max(0, Math.min(4, b));
+  S.prog[w.id] = p; store.set('zh-progress', S.prog);
+}
+function filtered(){ return S.lesson === 'all' ? S.words : S.words.filter(w => w.bai === S.lesson); }
+
+function showMsg(text, err){
+  const m = $('#msg');
+  if(!text){ m.classList.add('hidden'); return; }
+  m.textContent = text; m.className = 'notice' + (err ? ' err' : '');
+}
+
+async function loadData(){
+  const url = store.get('zh-url', '');
+  if(!url){
+    S.words = parseCSV(DEMO);
+    showMsg('Đang dùng dữ liệu mẫu. Vào tab “Cài đặt” để kết nối Google Sheet của bạn.');
+    return afterLoad();
+  }
+  showMsg('Đang tải dữ liệu từ Google Sheet…');
+  try{
+    const res = await fetch(toCsvUrl(url), { cache: 'no-store' });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    if(/^\s*<(!doctype|html)/i.test(text)) throw new Error('Link trả về trang web, không phải CSV');
+    const words = parseCSV(text);
+    if(!words.length) throw new Error('Không tìm thấy từ nào (kiểm tra cột Hán tự và Nghĩa)');
+    S.words = words; store.set('zh-cache', text);
+    showMsg('');
+  }catch(e){
+    const cache = store.get('zh-cache', '');
+    if(cache){ S.words = parseCSV(cache); showMsg('Không tải được Sheet (' + e.message + '). Đang dùng bản đã lưu lần trước.', true); }
+    else { S.words = parseCSV(DEMO); showMsg('Không tải được Sheet: ' + e.message + '. Kiểm tra lại link đã “Công bố lên web” chưa. Tạm dùng dữ liệu mẫu.', true); }
+  }
+  afterLoad();
+}
+function afterLoad(){
+  const lessons = [...new Set(S.words.map(w => w.bai))];
+  if(S.lesson !== 'all' && !lessons.includes(S.lesson)) S.lesson = 'all';
+  $('#lesson').innerHTML = `<option value="all">Tất cả các bài (${S.words.length} từ)</option>` +
+    lessons.map(l => `<option value="${esc(l)}">${esc(l)} (${S.words.filter(w => w.bai === l).length} từ)</option>`).join('');
+  $('#lesson').value = S.lesson;
+  startFC(); startQuiz(); renderStats();
+}
+
+/* ---------- phát âm ---------- */
+let zhVoice = null;
+function pickVoice(){
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  zhVoice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
+}
+if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text){
+  if(!window.speechSynthesis || !text) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 0.85; if(zhVoice) u.voice = zhVoice;
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click', e => {
+  if(e.target.closest('[data-speak]')){
+    e.stopPropagation();
+    const w = S.tab === 'quiz' ? Q.cur : FC.deck[0];
+    if(w) speak(w.hanzi);
+  }
+});
+
+/* ---------- thẻ lật ---------- */
+const FC = { deck: [], total: 0 };
+function startFC(){
+  FC.deck = shuffle(filtered()).sort((a, b) => box(a) - box(b));
+  FC.total = FC.deck.length;
+  renderFC();
+}
+function renderFC(){
+  const w = FC.deck[0];
+  $('#card').classList.remove('flip');
+  $('#fcArea').classList.toggle('hidden', !w);
+  $('#fcDone').classList.toggle('hidden', !!w);
+  const done = FC.total - FC.deck.length;
+  $('#fcCount').textContent = FC.total ? `Còn ${FC.deck.length} / ${FC.total} thẻ` : 'Chưa có từ';
+  $('#fcBar').style.width = FC.total ? (done / FC.total * 100) + '%' : '0';
+  if(!w){ $('#fcBox').textContent = ''; return; }
+  $('#fcBox').textContent = `Mức nhớ: ${box(w)}/4`;
+  $('#fcTag').textContent = $('#fcTag2').textContent = w.bai;
+  // đợi lật lại xong mới đổi nội dung mặt sau để không lộ đáp án
+  setTimeout(() => {
+    $('#fcFront').innerHTML = S.reverse
+      ? `<div class="mid">${esc(w.nghia)}</div>`
+      : `<div class="big zh">${esc(w.hanzi)}</div>`;
+    $('#fcHanzi').textContent = w.hanzi;
+    $('#fcPinyin').textContent = w.pinyin;
+    $('#fcMean').textContent = w.nghia;
+    $('#fcEx').textContent = w.vidu;
+  }, $('#fcFront').innerHTML ? 180 : 0);
+}
+function flip(){
+  const c = $('#card'); c.classList.toggle('flip');
+  if(c.classList.contains('flip') && FC.deck[0]) speak(FC.deck[0].hanzi);
+}
+function fcAnswer(known){
+  const w = FC.deck.shift(); if(!w) return;
+  if(known){ setBox(w, box(w) + 1); }
+  else { setBox(w, 0); FC.deck.splice(Math.min(3, FC.deck.length), 0, w); FC.total = Math.max(FC.total, FC.deck.length); }
+  renderFC(); renderStats();
+}
+$('#card').addEventListener('click', flip);
+$('#fcYes').onclick = () => fcAnswer(true);
+$('#fcNo').onclick = () => fcAnswer(false);
+$('#fcRestart').onclick = startFC;
+
+/* ---------- trắc nghiệm ---------- */
+const Q = { queue: [], cur: null, total: 0, mastered: 0, first: 0, wrong: new Map(), answered: false, opts: [], timer: null, list: null };
+function startQuiz(list){
+  clearTimeout(Q.timer);
+  const ws = list || filtered();
+  Q.list = list || null;
+  Q.queue = shuffle(ws); Q.total = ws.length; Q.mastered = 0; Q.first = 0; Q.wrong = new Map();
+  nextQ();
+}
+function nextQ(){
+  clearTimeout(Q.timer);
+  $('#qNext').classList.add('hidden');
+  $('#qFb').textContent = ''; $('#qFb').className = 'feedback';
+  updateQMeta();
+  if(!Q.queue.length){ Q.cur = null; return quizEnd(); }
+  $('#qArea').classList.remove('hidden'); $('#qDone').classList.add('hidden');
+  const w = Q.cur = Q.queue.shift();
+  Q.answered = false;
+  const field = S.reverse ? 'hanzi' : 'nghia';
+  const pool = shuffle([...new Set(S.words.map(x => x[field]).filter(v => v !== w[field]))]);
+  // ưu tiên đáp án nhiễu cùng bài để khó hơn
+  const same = pool.filter(v => S.words.some(x => x[field] === v && x.bai === w.bai));
+  const distract = [...new Set([...same, ...pool])].slice(0, 3);
+  Q.opts = shuffle([w[field], ...distract]);
+  $('#qTag').textContent = w.bai + (Q.wrong.has(w.id) ? ' · hỏi lại' : '');
+  $('#qPrompt').innerHTML = S.reverse
+    ? `<div class="mid">${esc(w.nghia)}</div>`
+    : `<div class="big zh">${esc(w.hanzi)}</div>`;
+  $('#qReveal').innerHTML = '';
+  $('#qOpts').innerHTML = Q.opts.map((o, i) =>
+    `<button class="opt ${S.reverse ? 'zhopt zh' : ''}" data-i="${i}"><span class="k">${i + 1}</span><span>${esc(o)}</span></button>`
+  ).join('');
+  if(Q.opts.length < 2) $('#qFb').textContent = 'Cần ít nhất 2 từ khác nghĩa để làm trắc nghiệm.';
+  if(!S.reverse) setTimeout(() => !Q.answered && speak(w.hanzi), 150);
+}
+function updateQMeta(){
+  $('#qCount').textContent = Q.total ? `Đã thuộc ${Q.mastered} / ${Q.total}` + (Q.queue.length && Q.cur ? '' : '') : 'Chưa có từ';
+  $('#qScore').textContent = Q.total ? `Đúng ngay lần đầu: ${Q.first}` : '';
+  $('#qBar').style.width = Q.total ? (Q.mastered / Q.total * 100) + '%' : '0';
+}
+function qAnswer(i){
+  if(Q.answered || !Q.cur || Q.opts[i] == null) return;
+  Q.answered = true;
+  const w = Q.cur, field = S.reverse ? 'hanzi' : 'nghia';
+  const ok = Q.opts[i] === w[field];
+  document.querySelectorAll('.opt').forEach((b, j) => {
+    b.disabled = true;
+    if(Q.opts[j] === w[field]) b.classList.add('right');
+    else if(j === i) b.classList.add('wrong');
+  });
+  $('#qReveal').innerHTML = S.reverse
+    ? `<div class="py">${esc(w.pinyin)}</div>`
+    : `<div class="py">${esc(w.pinyin)}</div>` + (w.vidu ? `<div class="ex zh">${esc(w.vidu)}</div>` : '');
+  if(S.reverse) $('#qReveal').innerHTML = `<div class="big zh" style="font-size:44px">${esc(w.hanzi)}</div>` + $('#qReveal').innerHTML;
+  speak(w.hanzi);
+  const p = S.prog[w.id] || { box:0, right:0, wrong:0 };
+  if(ok){
+    Q.mastered++;
+    if(!Q.wrong.has(w.id)){ Q.first++; setBox(w, box(w) + 1); }
+    p.right = (p.right || 0) + 1;
+    $('#qFb').textContent = '✓ Chính xác!'; $('#qFb').className = 'feedback ok';
+    Q.timer = setTimeout(nextQ, 1100);
+  }else{
+    Q.wrong.set(w.id, (Q.wrong.get(w.id) || 0) + 1);
+    setBox(w, 0);
+    p.wrong = (p.wrong || 0) + 1;
+    // đưa từ sai quay lại sau 2 câu
+    Q.queue.splice(Math.min(2, Q.queue.length), 0, w);
+    $('#qFb').textContent = `✗ Sai rồi — đáp án: ${w[field]}. Từ này sẽ được hỏi lại.`; $('#qFb').className = 'feedback bad';
+    $('#qNext').classList.remove('hidden');
+  }
+  S.prog[w.id] = Object.assign(S.prog[w.id] || {}, { right: p.right || 0, wrong: p.wrong || 0, box: box(w) });
+  store.set('zh-progress', S.prog);
+  updateQMeta(); renderStats();
+}
+function quizEnd(){
+  $('#qArea').classList.add('hidden'); $('#qDone').classList.remove('hidden');
+  if(!Q.total){ $('#qFinal').textContent = '—'; $('#qFinalTxt').textContent = 'Chưa có từ nào trong bài này.'; $('#qWrongList').innerHTML = ''; $('#qRetryWrong').classList.add('hidden'); return; }
+  $('#qFinal').textContent = `${Q.first}/${Q.total}`;
+  const wrongWords = S.words.filter(w => Q.wrong.has(w.id));
+  $('#qFinalTxt').textContent = wrongWords.length
+    ? `Đúng ngay lần đầu ${Q.first}/${Q.total} từ. Những từ bạn từng chọn sai:`
+    : 'Xuất sắc! Bạn trả lời đúng tất cả ngay lần đầu.';
+  $('#qWrongList').innerHTML = wrongWords.map(w =>
+    `<li><span class="zh">${esc(w.hanzi)}</span><span style="color:var(--accent)">${esc(w.pinyin)}</span><span>${esc(w.nghia)}</span><span style="margin-left:auto;color:var(--muted);font-size:13px">sai ${Q.wrong.get(w.id)} lần</span></li>`
+  ).join('');
+  $('#qRetryWrong').classList.toggle('hidden', !wrongWords.length);
+  $('#qRetryWrong').onclick = () => startQuiz(wrongWords);
+}
+$('#qOpts').addEventListener('click', e => { const b = e.target.closest('.opt'); if(b) qAnswer(+b.dataset.i); });
+$('#qNext').onclick = nextQ;
+$('#qRestart').onclick = () => startQuiz();
+
+/* ---------- thống kê & cài đặt ---------- */
+function renderStats(){
+  const c = [0,0,0,0,0]; S.words.forEach(w => c[box(w)]++);
+  const labels = ['Mới / quên','Mức 1','Mức 2','Mức 3','Đã thuộc'];
+  $('#stats').innerHTML = `<div class="stat"><b>${S.words.length}</b><span>Tổng số từ</span></div>` +
+    c.map((n, i) => `<div class="stat"><b>${n}</b><span>${labels[i]}</span></div>`).join('');
+}
+$('#url').value = store.get('zh-url', '');
+$('#saveUrl').onclick = () => { store.set('zh-url', $('#url').value.trim()); loadData(); };
+$('#useDemo').onclick = () => { store.set('zh-url', ''); $('#url').value = ''; loadData(); };
+$('#resetProg').onclick = () => { if(confirm('Xoá toàn bộ tiến độ ghi nhớ?')){ S.prog = {}; store.set('zh-progress', {}); afterLoad(); } };
+$('#reloadBtn').onclick = loadData;
+
+$('#lesson').onchange = e => { S.lesson = e.target.value; store.set('zh-lesson', S.lesson); startFC(); startQuiz(); };
+$('#reverse').checked = S.reverse;
+$('#reverse').onchange = e => { S.reverse = e.target.checked; store.set('zh-reverse', S.reverse); $('#fcFront').innerHTML = ''; startFC(); startQuiz(); };
+
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  S.tab = b.dataset.tab;
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  ['fc','quiz','set'].forEach(t => $('#tab-' + t).classList.toggle('hidden', t !== S.tab));
+  $('#toolbar').classList.toggle('hidden', S.tab === 'set');
+});
+
+document.addEventListener('keydown', e => {
+  if(e.target.matches('input,select,textarea')) return;
+  if(S.tab === 'fc'){
+    if(e.code === 'Space'){ e.preventDefault(); flip(); }
+    else if(e.key === '1') fcAnswer(false);
+    else if(e.key === '2') fcAnswer(true);
+  }else if(S.tab === 'quiz'){
+    if(/^[1-4]$/.test(e.key)) qAnswer(+e.key - 1);
+    else if(e.key === 'Enter' && Q.answered){ e.preventDefault(); nextQ(); }
+  }
+});
+
+loadData();
+</script>
+</body>
+</html>
