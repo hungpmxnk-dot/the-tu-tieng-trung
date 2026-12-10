@@ -1438,7 +1438,8 @@ $('#goSetup').onclick = () => { switchTab('set'); setTimeout(() => $('#cApi').sc
 $('#addForm').onsubmit = async e => {
   e.preventDefault();
   const fb = $('#aFb'), btn = $('#aSubmit');
-  const h = $('#aHanzi').value.trim();
+  const h = $('#aHanzi').value.trim().replace(/^[\s,，.。;；、]+|[\s,，.。;；、]+$/g, '');
+  $('#aHanzi').value = h;
   if(!chars(h).some(isHan)){ fb.textContent = 'Hãy nhập chữ Hán.'; fb.className = 'feedback bad'; return; }
   if(!CFG.api || !CFG.key){ fb.innerHTML = 'Chưa kết nối Web App. Vào <b>Cài đặt</b> làm theo 4 bước để bật tính năng này.'; fb.className = 'feedback bad'; return; }
   const ex = S.words.some(w => w.hanzi === h);

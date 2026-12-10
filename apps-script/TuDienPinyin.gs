@@ -180,7 +180,7 @@ function doPost(e) {
 }
 
 function themTu_(w) {
-  const hanzi = String(w.hanzi || '').trim();
+  const hanzi = String(w.hanzi || '').trim().replace(/^[\s,，.。;；、]+|[\s,，.。;；、]+$/g, '');
   if (!/[㐀-鿿]/.test(hanzi)) return { ok: false, error: 'Chưa nhập chữ Hán' };
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
