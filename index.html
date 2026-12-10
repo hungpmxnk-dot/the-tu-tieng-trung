@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
+<script src="ngu-phap.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
 <style>
 :root{
@@ -147,6 +148,36 @@ select,input[type=text],input[type=number],input:not([type]){font:inherit;color:
 .stat span{font-size:12px;color:var(--muted)}
 kbd{font-family:inherit;font-size:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:0 5px;color:var(--muted)}
 .btn kbd{background:transparent;border-color:currentColor;color:inherit;opacity:.7}
+/* Ngữ pháp */
+.tabs{overflow-x:auto}
+.tabs button.ico{flex:0 0 auto;padding:10px 12px}
+.gcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:20px;margin-bottom:14px}
+.gcard h3{margin:6px 0 10px;font-size:20px}
+.glevel{display:inline-block;font-size:12px;color:var(--muted);background:var(--surface-2);padding:2px 8px;border-radius:99px}
+.gpat{background:var(--surface-2);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-weight:600;font-size:17px}
+.gcard p{margin:12px 0}
+.gtip{background:var(--surface-2);border-radius:8px;padding:8px 12px;font-size:14px;border:1px dashed var(--warn)}
+.gex{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.gex li{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.gex .zh{font-size:20px}
+.sp{border:0;background:var(--surface);color:var(--text);border-radius:50%;width:34px;height:34px;flex:none;cursor:pointer;font-size:15px}
+.gprompt{font-size:14px;color:var(--muted)}
+.gprompt b{color:var(--text);display:block;font-size:19px;margin-top:4px}
+.ans{min-height:66px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;border-bottom:2px dashed var(--border);width:100%;padding:10px 0;margin-top:12px}
+.ans .ph{font-size:14px;color:var(--muted);font-family:"Be Vietnam Pro",sans-serif}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px;min-height:50px}
+.tok{font-family:"Noto Sans SC",sans-serif;font-size:22px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;box-shadow:0 2px 0 var(--border)}
+.tok:disabled{opacity:.2;cursor:default}
+.ans .tok{border-color:var(--accent)}
+.ans.ok .tok{border-color:var(--ok);background:var(--ok-bg)}
+.ans.bad .tok{border-color:var(--bad);background:var(--bad-bg)}
+.lv{font-size:14px;margin:16px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.glist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.glist button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;cursor:pointer}
+.glist button:hover{border-color:var(--muted)}
+.glist small{display:block;color:var(--muted);font-size:13px}
+.glist .ck{margin-left:auto;color:var(--ok);font-weight:700;white-space:nowrap;font-size:13px}
+.glist .no{width:26px;height:26px;flex:none;border-radius:7px;background:var(--surface-2);display:grid;place-items:center;font-size:12px;color:var(--muted);font-weight:700}
 @media (max-width:420px){ .tabs button{font-size:12.5px} .grades .btn{font-size:14px} }
 </style>
 </head>
@@ -161,8 +192,9 @@ kbd{font-family:inherit;font-size:12px;background:var(--surface-2);border:1px so
     <button data-tab="today" class="on">Hôm nay</button>
     <button data-tab="fc">Thẻ lật</button>
     <button data-tab="quiz">Trắc nghiệm</button>
-    <button data-tab="add">＋ Thêm từ</button>
-    <button data-tab="set">Cài đặt</button>
+    <button data-tab="gram">Ngữ pháp</button>
+    <button data-tab="add">＋ Từ</button>
+    <button data-tab="set" class="ico" title="Cài đặt">⚙</button>
   </nav>
 
   <div id="msg" class="notice hidden"></div>
@@ -246,6 +278,16 @@ kbd{font-family:inherit;font-size:12px;background:var(--surface-2);border:1px so
     </div>
   </section>
 
+  <!-- Ngữ pháp -->
+  <section id="tab-gram" class="hidden">
+    <div id="grList"></div>
+    <div id="grView" class="hidden">
+      <div class="meta"><button class="link" id="grBack">← Danh sách ngữ pháp</button><span id="grCount"></span></div>
+      <div class="bar"><i id="grBar"></i></div>
+      <div id="grBox"></div>
+    </div>
+  </section>
+
   <!-- Thêm từ -->
   <section id="tab-add" class="hidden">
     <div class="notice" id="addSetup">Để thêm từ thẳng vào Google Sheet, cần kết nối 1 lần (khoảng 3 phút). <button class="link" style="color:var(--accent);font-weight:600" id="goSetup">Xem hướng dẫn trong Cài đặt →</button></div>
@@ -280,6 +322,7 @@ kbd{font-family:inherit;font-size:12px;background:var(--surface-2);border:1px so
       <div class="grid2">
         <label class="field"><span>Số từ mới mỗi ngày</span><input type="number" id="cNew" min="1" max="50"></label>
         <label class="field"><span>Tối đa từ ôn mỗi ngày</span><input type="number" id="cRev" min="5" max="300"></label>
+        <label class="field"><span>Điểm ngữ pháp mới mỗi ngày (0 = tắt)</span><input type="number" id="cGram" min="0" max="3"></label>
         <label class="field"><span>Lấy từ mới từ cấp độ</span><select id="cLevel"></select></label>
         <label class="field"><span>Chủ đề</span><select id="cTopic"></select></label>
       </div>
@@ -415,7 +458,7 @@ function toCsvUrl(u){
 }
 
 /* ---------- trạng thái & cấu hình ---------- */
-const CFG = Object.assign({ newPerDay: 10, reviewCap: 50, newLevel: 'all', newTopic: 'all', api: '', key: '' }, store.get('zh-cfg', {}));
+const CFG = Object.assign({ newPerDay: 10, reviewCap: 50, grammarPerDay: 1, newLevel: 'all', newTopic: 'all', api: '', key: '' }, store.get('zh-cfg', {}));
 const saveCfg = () => store.set('zh-cfg', CFG);
 const S = {
   words: [], byId: new Map(), hvMap: new Map(), tab: 'today',
@@ -714,6 +757,7 @@ $('#qRestart').onclick = () => startQuiz();
 const STEP_INFO = {
   review: { icon: '🔁', name: 'Ôn tập', desc: 'Từ đến hạn ôn theo lịch' },
   learn:  { icon: '🌱', name: 'Học từ mới', desc: 'Xem thẻ, cách viết, rồi kiểm tra nhanh' },
+  grammar:{ icon: '📐', name: 'Ngữ pháp', desc: 'Mẫu câu giao tiếp + sắp xếp câu' },
   listen: { icon: '🎧', name: 'Luyện nghe', desc: 'Nghe phát âm, chọn nghĩa đúng' },
   cloze:  { icon: '🧩', name: 'Điền từ vào câu', desc: 'Chọn từ đúng cho câu ví dụ' },
   write:  { icon: '✍️', name: 'Luyện viết', desc: 'Viết chữ Hán theo thứ tự nét' }
@@ -744,6 +788,7 @@ function computeSteps(plan){
   const pool = poolOf(plan), steps = [];
   if(plan.review.length) steps.push('review');
   if(plan.fresh.length) steps.push('learn');
+  if((plan.grammar || []).length || (!plan.extra && GR.some(g => grLearned(g)))) steps.push('grammar');
   if(pool.length && window.speechSynthesis) steps.push('listen');
   if(clozeItems(pool).length) steps.push('cloze');
   if(writeItems(plan).length && window.HanziWriter) steps.push('write');
@@ -754,18 +799,20 @@ function buildPlan(){
   const due = S.words.filter(w => isDue(w, t)).sort((a, b) => S.prog[a.id].due < S.prog[b.id].due ? -1 : 1).slice(0, CFG.reviewCap);
   const plan = {
     date: t, review: due.map(w => w.id), fresh: newWordQueue().slice(0, CFG.newPerDay).map(w => w.id),
+    grammar: GR.filter(g => !grLearned(g)).slice(0, CFG.grammarPerDay).map(g => g.id),
     reviewDone: [], step: 0, started: false, finished: false,
-    stats: { reviewed: 0, learned: 0, right: 0, wrong: 0, written: 0 }
+    stats: { reviewed: 0, learned: 0, right: 0, wrong: 0, written: 0, grammar: 0 }
   };
   plan.steps = computeSteps(plan);
   return plan;
 }
 function getPlan(){
   let plan = store.get('zh-day', null);
-  if(!plan || plan.date !== today() || !plan.steps) plan = buildPlan();
+  if(!plan || plan.date !== today() || !plan.steps || (!plan.grammar && !plan.started)) plan = buildPlan();
   else {
     plan.review = plan.review.filter(id => S.byId.has(id));
     plan.fresh = plan.fresh.filter(id => S.byId.has(id));
+    plan.grammar = plan.grammar || [];
   }
   TD.plan = plan; savePlan();
   return plan;
@@ -797,7 +844,7 @@ function renderToday(){
   const learned = S.words.filter(isLearned).length;
   const steps = plan.steps.map((s, i) => {
     const info = STEP_INFO[s], done = i < plan.step, cur = plan.started && !plan.finished && i === plan.step;
-    const n = s === 'review' ? `${plan.review.length} từ` : s === 'learn' ? `${plan.fresh.length} từ` : '';
+    const n = s === 'review' ? `${plan.review.length} từ` : s === 'learn' ? `${plan.fresh.length} từ` : s === 'grammar' ? (plan.grammar.length ? `${plan.grammar.length} điểm mới` : 'ôn lại') : '';
     return `<li class="${done ? 'done' : ''} ${cur ? 'cur' : ''}"><span class="ic">${info.icon}</span><div><b>${info.name}${n ? ' · ' + n : ''}</b><small>${info.desc}</small></div><span class="st">${done ? '✓ Xong' : cur ? 'Đang học' : ''}</span></li>`;
   }).join('');
   const tomorrow = S.words.filter(w => isDue(w, addDays(t, 1))).length;
@@ -807,9 +854,9 @@ function renderToday(){
     note = `<div class="notice good">🎉 Bạn đã hoàn thành bài học hôm nay! Ngày mai có <b>${tomorrow}</b> từ cần ôn.</div>`;
     btn = moreLeft ? `<button class="btn primary wide" id="tdMore">＋ Học thêm 5 từ mới</button>` : '';
   }else if(!plan.steps.length){
-    note = `<div class="notice">Hôm nay không có từ đến hạn ôn và không còn từ mới theo bộ lọc trong Cài đặt. Thêm từ mới ở tab “＋ Thêm từ” hoặc đổi cấp độ trong Cài đặt.</div>`;
+    note = `<div class="notice">Hôm nay không có từ đến hạn ôn và không còn từ mới theo bộ lọc trong Cài đặt. Thêm từ mới ở tab “＋ Từ” hoặc đổi cấp độ trong Cài đặt.</div>`;
   }else{
-    const mins = Math.max(3, Math.round(plan.review.length * 0.15 + plan.fresh.length * 1.2 + 6));
+    const mins = Math.max(3, Math.round(plan.review.length * 0.15 + plan.fresh.length * 1.2 + (plan.grammar || []).length * 4 + 6));
     btn = `<button class="btn primary wide" id="tdGo">${plan.started ? '▶ Học tiếp' : '▶ Bắt đầu bài học hôm nay'} <span style="font-weight:400;opacity:.85">· khoảng ${mins} phút</span></button>`;
   }
   $('#tdHome').innerHTML = `
@@ -831,7 +878,7 @@ function renderToday(){
 function learnMore(n){
   const plan = TD.plan;
   plan.fresh = newWordQueue().slice(0, n).map(w => w.id);
-  plan.review = []; plan.reviewDone = []; plan.step = 0; plan.started = true;
+  plan.review = []; plan.reviewDone = []; plan.grammar = []; plan.extra = true; plan.step = 0; plan.started = true;
   plan.steps = computeSteps(plan);
   savePlan(); runStep();
 }
@@ -846,7 +893,7 @@ function runStep(){
   $('#tdHome').classList.add('hidden'); $('#tdRun').classList.remove('hidden');
   const s = plan.steps[plan.step], info = STEP_INFO[s];
   $('#tdStep').textContent = `Bước ${plan.step + 1}/${plan.steps.length} · ${info.icon} ${info.name}`;
-  ({ review: runReview, learn: runLearn, listen: runListen, cloze: runCloze, write: runWrite })[s]();
+  ({ review: runReview, learn: runLearn, grammar: runGrammar, listen: runListen, cloze: runCloze, write: runWrite })[s]();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function stepDone(){ TD.plan.step++; savePlan(); runStep(); }
@@ -1129,6 +1176,7 @@ function finishToday(){
         <div class="stat"><b>${s.learned}</b><span>từ mới đã học</span></div>
         <div class="stat"><b>${acc}%</b><span>trả lời đúng</span></div>
         <div class="stat"><b>${s.written}</b><span>chữ đã viết</span></div>
+        ${s.grammar ? `<div class="stat"><b>${s.grammar}</b><span>điểm ngữ pháp mới</span></div>` : ''}
       </div>
       <p style="color:var(--muted);font-size:14px">Ngày mai có <b>${tomorrow}</b> từ cần ôn. Quay lại mỗi ngày để giữ chuỗi nhé!</p>
       <div class="row">
@@ -1139,6 +1187,207 @@ function finishToday(){
   $('#fnHome').onclick = renderToday;
   const more = $('#fnMore'); if(more) more.onclick = () => learnMore(5);
   renderStats();
+}
+
+/* =====================================================================
+ * NGỮ PHÁP
+ * ===================================================================== */
+const GR = window.GRAMMAR || [];
+const grById = new Map(GR.map(g => [g.id, g]));
+const grProg = store.get('zh-grammar', {});
+const saveGr = () => store.set('zh-grammar', grProg);
+const grLearned = g => !!(grProg[g.id] && grProg[g.id].learned);
+const GT = { key: null };
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+/** Tách câu mẫu: các ô để sắp xếp, dấu câu cuối, câu hoàn chỉnh, các đáp án được chấp nhận. */
+function exParts(ex){
+  const toks = ex[0].split(/\s+/).filter(Boolean);
+  const end = /^[。？！?!.]$/.test(toks[toks.length - 1]) ? toks.pop() : '';
+  const join = a => a.join('').replace(/[，,]/g, '');
+  return { toks, end, text: toks.join('') + end, vi: ex[1], ok: [join(toks), ...(ex[2] || []).map(a => join(a.split(/\s+/)))] };
+}
+function grCardHtml(g){
+  return `<div class="gcard">
+    <span class="glevel">${esc(g.level)}</span>
+    <h3>${esc(g.title)}</h3>
+    <div class="gpat zh">${esc(g.pattern)}</div>
+    <p>${esc(g.y)}</p>
+    <div class="gtip">💡 ${esc(g.tip)}</div>
+    <ul class="gex">${g.ex.map(e => { const p = exParts(e); return `<li><button class="sp" data-say="${esc(p.text)}" title="Nghe">🔊</button><div><div class="zh">${esc(p.text)}</div><div class="expy">${esc(toPinyin(p.text))}</div><div>${esc(p.vi)}</div></div></li>`; }).join('')}</ul>
+  </div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if(b){ e.preventDefault(); e.stopPropagation(); speak(b.dataset.say); } }, true);
+
+/** Bài luyện: mỗi câu mẫu → sắp xếp câu; mỗi điểm thêm 1 câu chọn nghĩa. */
+const grItems = points => points.flatMap(g => [...g.ex.map(e => ({ g, e, type: 'order' })), { g, e: pickOne(g.ex), type: 'mean' }]);
+function grRun(box, items, hooks){
+  const st = { queue: shuffle(items), total: items.length, ok: 0, wrong: 0 };
+  const q = s => box.querySelector(s);
+  let cur, picked, answered, opts;
+  function next(){
+    cur = st.queue.shift();
+    if(!cur) return hooks.onEnd(st);
+    answered = false; picked = [];
+    hooks.progress(st.ok, st.total, `${hooks.label} · ${st.ok}/${st.total}`);
+    const p = exParts(cur.e);
+    if(cur.type === 'order'){
+      do { cur.bank = shuffle(p.toks); } while(p.toks.length > 1 && p.ok.includes(cur.bank.join('').replace(/[，,]/g, '')));
+      box.innerHTML = `
+        <div class="qcard"><span class="tag">${esc(cur.g.title)}</span>
+          <div class="gprompt">Sắp xếp thành câu tiếng Trung:<b>${esc(p.vi)}</b></div>
+          <div class="ans zh" id="grAns"></div>
+          <div class="reveal" id="grRev"></div>
+        </div>
+        <div class="bank" id="grBank"></div>
+        <div class="feedback" id="grFb"></div>
+        <div class="row"><button class="btn" id="grClear">↺ Làm lại</button><button class="btn primary" id="grCheck">Kiểm tra <kbd>Enter</kbd></button></div>`;
+      drawOrder();
+      q('#grClear').onclick = () => { if(!answered){ picked = []; drawOrder(); } };
+      q('#grCheck').onclick = check;
+    }else{
+      const pool = uniq(shuffle(GR.filter(g => g !== cur.g)).flatMap(g => g.ex.map(e => e[1])));
+      opts = shuffle([p.vi, ...pool.slice(0, 3)]);
+      box.innerHTML = `
+        <div class="qcard"><span class="tag">${esc(cur.g.title)}</span><button class="speak" data-say="${esc(p.text)}" title="Nghe">🔊</button>
+          <div class="gprompt">Câu này nghĩa là gì?</div>
+          <div class="sentence zh" style="margin-top:6px">${esc(p.text)}</div>
+          <div class="reveal" id="grRev"></div>
+        </div>
+        <div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${i + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
+        <div class="feedback" id="grFb"></div>
+        <button class="btn primary wide hidden" id="grNext">Tiếp tục <kbd>Enter</kbd></button>`;
+      box.querySelectorAll('.opt').forEach(b => b.onclick = () => pickMean(+b.dataset.i));
+      q('#grNext').onclick = next;
+      setTimeout(() => !answered && speak(p.text), 200);
+    }
+  }
+  function drawOrder(){
+    q('#grAns').innerHTML = picked.length
+      ? picked.map((k, j) => `<button class="tok" data-j="${j}">${esc(cur.bank[k])}</button>`).join('')
+      : '<span class="ph">Chạm các ô bên dưới theo đúng thứ tự</span>';
+    q('#grBank').innerHTML = cur.bank.map((t, k) => `<button class="tok" data-k="${k}" ${picked.includes(k) ? 'disabled' : ''}>${esc(t)}</button>`).join('');
+    q('#grAns').querySelectorAll('[data-j]').forEach(b => b.onclick = () => { if(!answered){ picked.splice(+b.dataset.j, 1); drawOrder(); } });
+    q('#grBank').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if(!answered){ picked.push(+b.dataset.k); drawOrder(); } });
+  }
+  function check(){
+    if(answered) return next();
+    if(picked.length < cur.bank.length){ q('#grFb').textContent = 'Hãy xếp hết các ô vào câu.'; q('#grFb').className = 'feedback'; return; }
+    answered = true;
+    const p = exParts(cur.e);
+    const ok = p.ok.includes(picked.map(k => cur.bank[k]).join('').replace(/[，,]/g, ''));
+    q('#grAns').classList.add(ok ? 'ok' : 'bad');
+    q('#grCheck').innerHTML = 'Tiếp tục <kbd>Enter</kbd>'; q('#grClear').disabled = true;
+    result(ok, p);
+  }
+  function pickMean(i){
+    if(answered || opts[i] == null) return;
+    answered = true;
+    const p = exParts(cur.e);
+    box.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if(opts[j] === p.vi) b.classList.add('right'); else if(j === i) b.classList.add('wrong'); });
+    q('#grNext').classList.remove('hidden');
+    result(opts[i] === p.vi, p);
+  }
+  function result(ok, p){
+    q('#grRev').innerHTML = (cur.type === 'order' ? `<div class="sentence zh" style="font-size:22px">${esc(p.text)}</div>` : '') + `<div class="expy">${esc(toPinyin(p.text))}</div>`;
+    speak(p.text);
+    const g = grProg[cur.g.id] || (grProg[cur.g.id] = { right: 0, wrong: 0 }), f = q('#grFb');
+    if(ok){ st.ok++; g.right++; f.textContent = '✓ Chính xác!'; f.className = 'feedback ok'; }
+    else{
+      st.wrong++; g.wrong++;
+      st.queue.splice(Math.min(2, st.queue.length), 0, cur); // sai → hỏi lại sau 2 câu
+      f.textContent = cur.type === 'order' ? '✗ Chưa đúng — câu đúng ở trên. Câu này sẽ được hỏi lại.' : `✗ Sai rồi — đáp án: ${p.vi}`;
+      f.className = 'feedback bad';
+    }
+    saveGr();
+    if(hooks.onAnswer) hooks.onAnswer(ok);
+  }
+  hooks.setKey(e => {
+    if(!cur) return;
+    if(e.key === 'Enter'){ e.preventDefault(); if(cur.type === 'order') check(); else if(answered) next(); }
+    else if(cur.type === 'order' && e.key === 'Backspace' && !answered && picked.length){ e.preventDefault(); picked.pop(); drawOrder(); }
+    else if(cur.type === 'mean' && /^[1-4]$/.test(e.key)) pickMean(+e.key - 1);
+  });
+  next();
+}
+
+/* --- Tab Ngữ pháp --- */
+function renderGrammarList(){
+  GT.key = null;
+  $('#grView').classList.add('hidden'); $('#grList').classList.remove('hidden');
+  const done = GR.filter(grLearned).length;
+  const levels = uniq(GR.map(g => g.level));
+  $('#grList').innerHTML = `
+    <div class="hero">
+      <div class="streak"><b>📐 ${done}<small style="font-size:15px;color:var(--muted)">/${GR.length}</small></b><span>điểm ngữ pháp đã học</span></div>
+      <button class="btn primary" id="grMix">▶ Luyện tổng hợp</button>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin:0 0 4px">Các mẫu câu cốt lõi để giao tiếp (HSK 1–3). Mỗi ngày bài học “Hôm nay” dạy thêm 1 điểm và ôn lại điểm cũ. Bấm vào một điểm để xem giải thích và luyện.</p>
+    ${levels.map(lv => `<div class="lv">${esc(lv)}</div><ul class="glist">${GR.map((g, i) => g.level !== lv ? '' :
+      `<li><button data-g="${g.id}"><span class="no">${i + 1}</span><div><b>${esc(g.title)}</b><small class="zh">${esc(g.pattern)}</small></div><span class="ck">${grLearned(g) ? '✓ Đã học' : ''}</span></button></li>`).join('')}</ul>`).join('')}`;
+  $('#grList').querySelectorAll('[data-g]').forEach(b => b.onclick = () => showGrammar(grById.get(b.dataset.g)));
+  $('#grMix').onclick = () => {
+    const learned = GR.filter(grLearned);
+    const src = learned.length ? learned : GR.slice(0, 5);
+    const items = shuffle(src.flatMap(g => g.ex.map(e => ({ g, e, type: Math.random() < .7 ? 'order' : 'mean' })))).slice(0, 10);
+    practiceGrammar(items, 'Luyện tổng hợp', null);
+  };
+}
+function grProgress(done, total, label){
+  $('#grBar').style.width = total ? Math.min(100, done / total * 100) + '%' : '0';
+  $('#grCount').textContent = label || '';
+}
+function showGrammar(g){
+  GT.key = null;
+  $('#grList').classList.add('hidden'); $('#grView').classList.remove('hidden');
+  grProgress(0, 1, '');
+  $('#grBox').innerHTML = grCardHtml(g) + `<button class="btn primary wide" id="grPractice">▶ Luyện tập điểm này <kbd>Enter</kbd></button>`;
+  $('#grPractice').onclick = () => practiceGrammar(grItems([g]), 'Luyện: ' + g.title, g);
+  GT.key = e => { if(e.key === 'Enter'){ e.preventDefault(); $('#grPractice').click(); } };
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function practiceGrammar(items, label, g){
+  $('#grList').classList.add('hidden'); $('#grView').classList.remove('hidden');
+  grRun($('#grBox'), items, {
+    label, progress: grProgress, setKey: f => GT.key = f,
+    onEnd: st => {
+      if(g){ const p = grProg[g.id] || (grProg[g.id] = { right: 0, wrong: 0 }); p.learned = p.learned || today(); saveGr(); }
+      GT.key = null; grProgress(1, 1, '');
+      $('#grBox').innerHTML = `<div class="result"><div class="score">${st.ok}/${st.ok + st.wrong}</div>
+        <p>${st.wrong ? `Bạn sai ${st.wrong} lần, các câu sai đã được luyện lại cho đến khi đúng.` : 'Xuất sắc! Đúng hết ngay lần đầu.'}</p>
+        <div class="row"><button class="btn" id="grAgain">↺ Luyện lại</button><button class="btn primary" id="grToList">Danh sách ngữ pháp</button></div></div>`;
+      $('#grAgain').onclick = () => practiceGrammar(g ? grItems([g]) : shuffle(items), label, g);
+      $('#grToList').onclick = renderGrammarList;
+    }
+  });
+}
+$('#grBack').onclick = renderGrammarList;
+
+/* --- Bước ngữ pháp trong bài học hôm nay --- */
+function runGrammar(){
+  const fresh = (TD.plan.grammar || []).map(id => grById.get(id)).filter(Boolean);
+  const old = shuffle(GR.filter(g => grLearned(g) && !fresh.includes(g))).slice(0, 3);
+  const items = [...grItems(fresh), ...old.map(g => ({ g, e: pickOne(g.ex), type: 'order' }))];
+  let i = 0;
+  function intro(){
+    const g = fresh[i];
+    if(!g) return practice();
+    setProg(i, fresh.length + 1, `Điểm ngữ pháp mới ${i + 1}/${fresh.length} · đọc kỹ, bấm 🔊 để nghe câu mẫu`);
+    stage().innerHTML = grCardHtml(g) + `<button class="btn primary wide" id="grGo">${i + 1 < fresh.length ? 'Điểm tiếp theo →' : 'Luyện tập →'} <kbd>Enter</kbd></button>`;
+    $('#grGo').onclick = () => { i++; intro(); };
+  }
+  function practice(){
+    grRun(stage(), items, {
+      label: old.length && !fresh.length ? 'Ôn ngữ pháp' : 'Luyện ngữ pháp', progress: setProg, setKey: f => TD.key = f,
+      onAnswer: ok => { TD.plan.stats[ok ? 'right' : 'wrong']++; savePlan(); },
+      onEnd: () => {
+        fresh.forEach(g => { const p = grProg[g.id] || (grProg[g.id] = { right: 0, wrong: 0 }); p.learned = p.learned || today(); });
+        saveGr(); TD.plan.stats.grammar = (TD.plan.stats.grammar || 0) + fresh.length; savePlan();
+        stepDone();
+      }
+    });
+  }
+  TD.key = e => { if(e.key === 'Enter'){ e.preventDefault(); const b = $('#grGo'); if(b) b.click(); } };
+  intro();
 }
 
 /* =====================================================================
@@ -1250,7 +1499,8 @@ function renderCfgSelects(){
   $('#cTopic').innerHTML = `<option value="all">Mọi chủ đề</option>` + topics.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
   $('#cTopic').value = CFG.newTopic;
 }
-$('#cNew').value = CFG.newPerDay; $('#cRev').value = CFG.reviewCap;
+$('#cNew').value = CFG.newPerDay; $('#cRev').value = CFG.reviewCap; $('#cGram').value = CFG.grammarPerDay;
+$('#cGram').onchange = e => { CFG.grammarPerDay = Math.max(0, Math.min(3, Math.round(+e.target.value) || 0)); e.target.value = CFG.grammarPerDay; saveCfg(); };
 $('#cApi').value = CFG.api; $('#cKey').value = CFG.key;
 $('#cNew').onchange = e => { CFG.newPerDay = Math.max(1, Math.min(50, +e.target.value || 10)); e.target.value = CFG.newPerDay; saveCfg(); };
 $('#cRev').onchange = e => { CFG.reviewCap = Math.max(5, Math.min(300, +e.target.value || 50)); e.target.value = CFG.reviewCap; saveCfg(); };
@@ -1290,13 +1540,14 @@ $('#topic').onchange = e => { S.topic = e.target.value; store.set('zh-topic', S.
 $('#reverse').checked = S.reverse;
 $('#reverse').onchange = e => { S.reverse = e.target.checked; store.set('zh-reverse', S.reverse); $('#fcFront').innerHTML = ''; startFC(); startQuiz(); };
 
-const TABS = ['today', 'fc', 'quiz', 'add', 'set'];
+const TABS = ['today', 'fc', 'quiz', 'gram', 'add', 'set'];
 function switchTab(t){
   S.tab = t;
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t));
   TABS.forEach(x => $('#tab-' + x).classList.toggle('hidden', x !== t));
   $('#toolbar').classList.toggle('hidden', !(t === 'fc' || t === 'quiz'));
   if(t === 'today' && $('#tdRun').classList.contains('hidden') && TD.plan) renderToday();
+  if(t === 'gram' && $('#grView').classList.contains('hidden')) renderGrammarList();
   if(t === 'add') setTimeout(() => $('#aHanzi').focus(), 50);
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
@@ -1304,6 +1555,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => switchT
 document.addEventListener('keydown', e => {
   if((e.target.matches && e.target.matches('input,select,textarea')) || e.ctrlKey || e.metaKey || e.altKey) return;
   if(S.tab === 'today'){ if(TD.key && !$('#tdRun').classList.contains('hidden')) TD.key(e); }
+  else if(S.tab === 'gram'){ if(GT.key && !$('#grView').classList.contains('hidden')) GT.key(e); }
   else if(S.tab === 'fc'){
     if(e.code === 'Space'){ e.preventDefault(); flip(); }
     else if(e.key === '1') fcAnswer(false);
